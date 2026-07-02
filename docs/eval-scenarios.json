@@ -21,10 +21,15 @@
       "base_ref": "main",
       "head_ref": "scenario/api-spec-change",
       "changed_files": ["backend/app/schemas/order.py", "docs/api-spec.md"],
-      "expected_impacts": ["frontend/src/types/order.ts", "frontend/src/pages/OrdersPage.tsx"],
+      "expected_impacts": [
+        "frontend/src/types/order.ts",
+        "frontend/src/pages/OrdersPage.tsx",
+        "frontend/src/validation/order.schema.ts"
+      ],
       "change_type": "FIELD_RENAMED",
       "description": "주문 응답 필드 total -> final_amount 로 변경(별칭 매핑으로 모델 속성명은 유지)",
-      "why_changed": "API 스펙 명확화"
+      "why_changed": "API 스펙 명확화",
+      "notes": "zod 응답 스키마(order.schema.ts)의 total 필드도 함께 갱신 대상"
     },
     {
       "name": "discount-policy-change",
@@ -78,7 +83,11 @@
       "base_ref": "main",
       "head_ref": "scenario/order-refund-status",
       "changed_files": ["backend/app/models/order.py", "backend/tests/test_orders.py"],
-      "expected_impacts": ["backend/app/services/order_service.py", "frontend/src/types/order.ts"],
+      "expected_impacts": [
+        "backend/app/services/order_service.py",
+        "frontend/src/types/order.ts",
+        "frontend/src/validation/order.schema.ts"
+      ],
       "change_type": "ENUM_CHANGED",
       "description": "OrderStatus에 REFUNDED 상태 추가",
       "why_changed": "운영 incident 핫픽스 — 취소 주문의 환불 완료 상태 부재",
@@ -134,6 +143,57 @@
       "change_type": "FIELD_ADDED",
       "description": "상품 통계용 sales_count 필드 추가",
       "why_changed": "FR-STATS-01 상품 통계 화면"
+    },
+    {
+      "name": "type-change",
+      "base_ref": "main",
+      "head_ref": "scenario/type-change",
+      "changed_files": ["backend/app/models/product.py", "docs/db-schema.md"],
+      "expected_impacts": [
+        "backend/app/schemas/product.py",
+        "frontend/src/types/product.ts",
+        "frontend/src/utils/format.ts",
+        "docs/api-spec.md"
+      ],
+      "change_type": "TYPE_CHANGED",
+      "description": "상품 단가 price INTEGER -> NUMERIC(10,2) 타입 변경",
+      "why_changed": "외화 단가·소수점 할인 지원",
+      "notes": "formatKRW 등 정수 원화 가정 코드가 전파 대상"
+    },
+    {
+      "name": "field-removed",
+      "base_ref": "main",
+      "head_ref": "scenario/field-removed",
+      "changed_files": ["backend/app/models/user.py", "docs/db-schema.md"],
+      "expected_impacts": [
+        "backend/app/schemas/user.py",
+        "backend/app/seed.py",
+        "backend/tests/conftest.py",
+        "frontend/src/types/user.ts",
+        "frontend/src/pages/UsersPage.tsx",
+        "docs/api-spec.md"
+      ],
+      "change_type": "FIELD_REMOVED",
+      "description": "개인정보 최소화 — users.full_name 컬럼 제거(breaking)",
+      "why_changed": "개인정보 보호 정책",
+      "notes": "미전파 시 시드·conftest·응답 스키마가 즉시 깨지는 파괴적 변경"
+    },
+    {
+      "name": "structure-change",
+      "base_ref": "main",
+      "head_ref": "scenario/structure-change",
+      "changed_files": ["backend/app/schemas/order.py", "backend/app/routers/orders.py"],
+      "expected_impacts": [
+        "frontend/src/api/client.ts",
+        "frontend/src/types/order.ts",
+        "frontend/src/hooks/useOrders.ts",
+        "frontend/src/validation/order.schema.ts",
+        "docs/api-spec.md"
+      ],
+      "change_type": "STRUCTURE_CHANGED",
+      "description": "주문 목록 응답 구조 개편 — 평면(items/total/page/size) -> data+meta 봉투",
+      "why_changed": "목록 API 공통 규격화",
+      "notes": "response_model 변경(구조 변경) — zod 런타임 검증이 미전파를 즉시 드러냄"
     }
   ]
 }
