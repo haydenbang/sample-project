@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: shopadmin-backend
+spec:
+  selector:
+    app: shopadmin-backend
+  ports:
+    - name: http
+      port: 80
+      # 백엔드 컨테이너 서버 포트로 라우팅
+      targetPort: {{ .Values.backend.containerPort }}

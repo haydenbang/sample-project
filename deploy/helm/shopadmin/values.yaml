@@ -1,0 +1,28 @@
+# ShopAdmin Helm 배포 값
+# 백엔드 설정(backend/app/config.py)이 바뀌면 이 값들과 templates/,
+# backend/Dockerfile, docker-compose.yml, ci/ci.yml 도 함께 갱신되어야 한다.
+# (변경 영향도 데모: scenario/devops-port-standardize)
+
+backend:
+  image:
+    repository: shopadmin-backend
+    tag: latest
+  replicas: 1
+  # 컨테이너 서버 포트 — backend/Dockerfile EXPOSE, docker-compose ports 와 일치해야 함
+  containerPort: 8000
+  # 헬스체크 경로 — FastAPI health 라우트와 일치해야 함
+  healthPath: /api/health
+  env:
+    ENVIRONMENT: production
+    DATABASE_URL: sqlite:///./shopadmin.db
+    ACCESS_TOKEN_EXPIRE_MINUTES: "60"
+    CORS_ORIGINS: http://localhost:8080
+  secretEnv:
+    SECRET_KEY: change-me-in-prod
+
+frontend:
+  image:
+    repository: shopadmin-frontend
+    tag: latest
+  replicas: 1
+  servicePort: 80

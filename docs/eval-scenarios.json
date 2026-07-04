@@ -194,6 +194,55 @@
       "description": "주문 목록 응답 구조 개편 — 평면(items/total/page/size) -> data+meta 봉투",
       "why_changed": "목록 API 공통 규격화",
       "notes": "response_model 변경(구조 변경) — zod 런타임 검증이 미전파를 즉시 드러냄"
+    },
+    {
+      "name": "req-change",
+      "base_ref": "main",
+      "head_ref": "scenario/req-change",
+      "changed_files": ["docs/requirements.md"],
+      "expected_impacts": [
+        "backend/app/models/product.py",
+        "backend/app/routers/products.py",
+        "frontend/src/pages/ProductsPage.tsx",
+        "frontend/src/hooks/useProducts.ts"
+      ],
+      "change_type": "DOC_CHANGED",
+      "who_changed": "PM (고객 요구 접수)",
+      "why_changed": "고객이 재고 부족(임계치 이하) 알림 요구사항(FR-PRODUCT-06/07)을 추가",
+      "notes": "코드 변경 0건 문서 전용 시나리오 — 요구사항이 지목하는 미구현 코드 지점을 찾아 기능 개발 코드를 제안해야 함"
+    },
+    {
+      "name": "shared-component-change",
+      "base_ref": "main",
+      "head_ref": "scenario/shared-component-change",
+      "changed_files": ["frontend/src/components/common/StatusBadge.tsx"],
+      "expected_impacts": [
+        "frontend/src/pages/ProductsPage.tsx",
+        "frontend/src/pages/OrdersPage.tsx",
+        "frontend/src/pages/UsersPage.tsx",
+        "frontend/src/__tests__/StatusBadge.test.tsx"
+      ],
+      "change_type": "STRUCTURE_CHANGED",
+      "who_changed": "공통 모듈 개발자 (frontend)",
+      "why_changed": "StatusBadge props 계약 변경(status→value, kind 필수) — 디자인 시스템 정리",
+      "notes": "공통 컴포넌트 1개 수정 → 사용처 전 페이지·테스트 동시 영향. ts_diff(TSX 경량 파서) 감지 검증됨"
+    },
+    {
+      "name": "devops-port-standardize",
+      "base_ref": "main",
+      "head_ref": "scenario/devops-port-standardize",
+      "changed_files": ["backend/app/config.py", "backend/app/main.py"],
+      "expected_impacts": [
+        "deploy/helm/shopadmin/values.yaml",
+        "deploy/helm/shopadmin/templates/backend-deployment.yaml",
+        "backend/Dockerfile",
+        "docker-compose.yml",
+        "ci/ci.yml"
+      ],
+      "change_type": "FIELD_ADDED",
+      "who_changed": "DevOps 개발자",
+      "why_changed": "컨테이너 플랫폼 표준화 — 서버 포트 8080·헬스체크 /healthz 규격을 앱 설정(server_port, health_check_path)으로 도입",
+      "notes": "앱 설정 변경이 helm values/deployment·Dockerfile·compose·CI에 미반영 — devops 역할 브리핑과 인프라 수정 코드 제안 검증용"
     }
   ]
 }

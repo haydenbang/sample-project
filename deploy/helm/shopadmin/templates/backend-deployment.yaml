@@ -1,0 +1,45 @@
+# 백엔드 Deployment — 서버 포트/헬스체크 경로는 values.yaml 과
+# backend/app/config.py 설정이 일치해야 한다.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shopadmin-backend
+  labels:
+    app: shopadmin-backend
+spec:
+  replicas: {{ .Values.backend.replicas }}
+  selector:
+    matchLabels:
+      app: shopadmin-backend
+  template:
+    metadata:
+      labels:
+        app: shopadmin-backend
+    spec:
+      containers:
+        - name: backend
+          image: "{{ .Values.backend.image.repository }}:{{ .Values.backend.image.tag }}"
+          ports:
+            - name: http
+              containerPort: {{ .Values.backend.containerPort }}
+          livenessProbe:
+            httpGet:
+              path: {{ .Values.backend.healthPath }}
+              port: {{ .Values.backend.containerPort }}
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: {{ .Values.backend.healthPath }}
+              port: {{ .Values.backend.containerPort }}
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          envFrom:
+            - configMapRef:
+                name: shopadmin-backend-config
+          env:
+            - name: SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: shopadmin-backend-secret
+                  key: SECRET_KEY
