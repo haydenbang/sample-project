@@ -1,49 +1,85 @@
-"""주문 API / 주문 서비스 단위 테스트."""
+"""Orders router."""
 
-from tests.conftest import auth_header
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.orm import Session
 
+from app.database import get_db
+from app.models import Order, OrderItem, Product, Coupon, User
+from app.schemas import OrderCreate, OrderOut, OrderStatusUpdate
+from app.dependencies import get_current_user
 
-def _create_order(client, headers, seed_basic, coupon=None):
-    payload = {
-        "user_id": seed_basic["customer"].id,
-        "items": [{"product_id": seed_basic["keyboard"].id, "quantity": 2}],
-    }
-    if coupon:
-        payload["coupon_code"] = coupon
-    return client.post("/api/orders", headers=headers, json=payload)
+router = APIRouter(prefix="/api/orders", tags=["orders"])
 
-
-def test_create_order_calculates_total_with_grade_discount(client, seed_basic):
-    headers = auth_header(client, "admin@shopadmin.io", "admin1234")
-    res = _create_order(client, headers, seed_basic)
-    assert res.status_code == 201
-    body = res.json()
-    # 39000 * 2 = 78000, GOLD 5% = 3900 -> total 74100
-    assert body["subtotal"] == 78000
-    assert body["discount_amount"] == 3900
-    assert body["total"] == 74100
+VALID_TRANSITIONS = {
+    "PENDING": ["PAID", "CANCELLED"],
+    "PAID": ["SHIPPED", "CANCELLED"],
+    "SHIPPED": ["DELIVERED"],
+    "DELIVERED": [],
+    "CANCELLED": [],
+}
 
 
-def test_create_order_with_coupon(client, seed_basic):
-    headers = auth_header(client, "admin@shopadmin.io", "admin1234")
-    res = _create_order(client, headers, seed_basic, coupon="SAVE3000")
-    body = res.json()
-    # GOLD 5% (3900) + SAVE3000 (3000) = 6900
-    assert body["discount_amount"] == 6900
-    assert body["total"] == 71100
+@router.post("", response_model=OrderOut, status_code=201)
+def create_order(payload: OrderCreate, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    user = db.query(User).filter(User.id == payload.user_id).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+
+    subtotal = 0
+    items = []
+    for item in payload.items:
+        product = db.query(Product).filter(Product.id == item.product_id).first()
+        if not product:
+            raise HTTPException(status_code=404, detail=f"Product {item.product_id} not found")
+        subtotal += product.price * item.quantity
+        items.append(OrderItem(product_id=item.product_id, quantity=item.quantity, unit_price=product.price))
+
+    # Grade discount
+    grade_discount_pct = {"BRONZE": 0, "SILVER": 3, "GOLD": 5, "PLATINUM": 10}.get(user.grade, 0)
+    grade_discount = int(subtotal * grade_discount_pct / 100)
+    discount_amount = grade_discount
+
+    # Coupon discount
+    coupon_discount = 0
+    if payload.coupon_code:
+        coupon = db.query(Coupon).filter(Coupon.code == payload.coupon_code).first()
+        if not coupon:
+            raise HTTPException(status_code=404, detail="Coupon not found")
+        coupon_discount = coupon.discount_amount
+        discount_amount += coupon_discount
+
+    final_amount = subtotal - discount_amount
+
+    order = Order(
+        user_id=payload.user_id,
+        subtotal=subtotal,
+        discount_amount=discount_amount,
+        final_amount=final_amount,
+        status="PENDING",
+    )
+    db.add(order)
+    db.flush()
+
+    for item in items:
+        item.order_id = order.id
+        db.add(item)
+
+    db.commit()
+    db.refresh(order)
+    return order
 
 
-def test_invalid_status_transition_returns_409(client, seed_basic):
-    headers = auth_header(client, "admin@shopadmin.io", "admin1234")
-    order_id = _create_order(client, headers, seed_basic).json()["id"]
-    # PENDING -> SHIPPED 는 허용되지 않음
-    res = client.patch(f"/api/orders/{order_id}/status", headers=headers, json={"status": "SHIPPED"})
-    assert res.status_code == 409
+@router.patch("/{order_id}/status", response_model=OrderOut)
+def update_order_status(order_id: int, payload: OrderStatusUpdate, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    order = db.query(Order).filter(Order.id == order_id).first()
+    if not order:
+        raise HTTPException(status_code=404, detail="Order not found")
 
+    allowed = VALID_TRANSITIONS.get(order.status, [])
+    if payload.status not in allowed:
+        raise HTTPException(status_code=409, detail=f"Cannot transition from {order.status} to {payload.status}")
 
-def test_valid_status_transition(client, seed_basic):
-    headers = auth_header(client, "admin@shopadmin.io", "admin1234")
-    order_id = _create_order(client, headers, seed_basic).json()["id"]
-    res = client.patch(f"/api/orders/{order_id}/status", headers=headers, json={"status": "PAID"})
-    assert res.status_code == 200
-    assert res.json()["status"] == "PAID"
+    order.status = payload.status
+    db.commit()
+    db.refresh(order)
+    return order

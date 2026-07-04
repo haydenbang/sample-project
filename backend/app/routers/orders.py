@@ -1,50 +1,63 @@
-"""주문 라우터. docs/api-spec.md §3 매핑."""
-
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
+from typing import List, Optional
 
-from app.common.deps import require_roles
 from app.database import get_db
-from app.models.order import Order, OrderStatus
-from app.models.user import UserRole
-from app.schemas.order import OrderCreate, OrderListOut, OrderOut, OrderStatusUpdate
-from app.services.order_service import create_order, transition_status
+from app.models.order import Order
+from app.schemas.order import OrderOut, OrderCreate, OrderUpdate, OrderListOut
 
-router = APIRouter(prefix="/api/orders", tags=["orders"])
+router = APIRouter(
+    prefix="/orders",
+    tags=["orders"],
+)
 
 
-@router.get("", response_model=OrderListOut)
+@router.get("/", response_model=OrderListOut)
 def list_orders(
-    status_filter: OrderStatus | None = Query(default=None, alias="status"),
     page: int = Query(1, ge=1),
-    size: int = Query(20, ge=1, le=100),
+    size: int = Query(10, ge=1, le=100),
     db: Session = Depends(get_db),
-) -> OrderListOut:
+):
     query = db.query(Order)
-    if status_filter:
-        query = query.filter(Order.status == status_filter)
     total = query.count()
-    items = query.order_by(Order.id.desc()).offset((page - 1) * size).limit(size).all()
+    items = query.offset((page - 1) * size).limit(size).all()
     return OrderListOut(items=items, total=total, page=page, size=size)
 
 
-@router.post("", response_model=OrderOut, status_code=status.HTTP_201_CREATED)
-def create(
-    payload: OrderCreate,
-    db: Session = Depends(get_db),
-    _: object = Depends(require_roles(UserRole.ADMIN, UserRole.STAFF)),
-) -> Order:
-    return create_order(db, payload)
+@router.get("/{order_id}", response_model=OrderOut)
+def get_order(order_id: int, db: Session = Depends(get_db)):
+    order = db.query(Order).filter(Order.id == order_id).first()
+    if not order:
+        raise HTTPException(status_code=404, detail="Order not found")
+    return order
 
 
-@router.patch("/{order_id}/status", response_model=OrderOut)
-def update_status(
-    order_id: int,
-    payload: OrderStatusUpdate,
-    db: Session = Depends(get_db),
-    _: object = Depends(require_roles(UserRole.ADMIN, UserRole.STAFF)),
-) -> Order:
-    order = db.get(Order, order_id)
-    if order is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="주문을 찾을 수 없습니다.")
-    return transition_status(db, order, payload.status)
+@router.post("/", response_model=OrderOut, status_code=201)
+def create_order(order_in: OrderCreate, db: Session = Depends(get_db)):
+    order = Order(**order_in.dict())
+    db.add(order)
+    db.commit()
+    db.refresh(order)
+    return order
+
+
+@router.put("/{order_id}", response_model=OrderOut)
+def update_order(order_id: int, order_in: OrderUpdate, db: Session = Depends(get_db)):
+    order = db.query(Order).filter(Order.id == order_id).first()
+    if not order:
+        raise HTTPException(status_code=404, detail="Order not found")
+    for field, value in order_in.dict(exclude_unset=True).items():
+        setattr(order, field, value)
+    db.commit()
+    db.refresh(order)
+    return order
+
+
+@router.delete("/{order_id}", status_code=204)
+def delete_order(order_id: int, db: Session = Depends(get_db)):
+    order = db.query(Order).filter(Order.id == order_id).first()
+    if not order:
+        raise HTTPException(status_code=404, detail="Order not found")
+    db.delete(order)
+    db.commit()
+    return None

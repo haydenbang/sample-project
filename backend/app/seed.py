@@ -1,55 +1,70 @@
-"""개발용 초기 데이터 시드."""
+"""주문 관련 라우터."""
 
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-from app.common.security import hash_password
+from app.common.deps import get_current_user, get_db
 from app.models.order import Order, OrderItem, OrderStatus
-from app.models.product import Product, ProductStatus
-from app.models.user import User, UserGrade, UserRole
+from app.models.user import User, UserRole
+from app.schemas.order import OrderCreate, OrderOut
+
+router = APIRouter(prefix="/orders", tags=["orders"])
 
 
-def seed(db: Session) -> None:
-    if db.query(User).first():
-        return  # 이미 시드됨
+@router.get("/", response_model=list[OrderOut])
+def list_orders(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    if current_user.role == UserRole.ADMIN:
+        orders = db.query(Order).all()
+    else:
+        orders = db.query(Order).filter(Order.user_id == current_user.id).all()
+    return orders
 
-    admin = User(
-        email="admin@shopadmin.io",
-        hashed_password=hash_password("admin1234"),
-        full_name="관리자",
-        role=UserRole.ADMIN,
-        grade=UserGrade.VIP,
-    )
-    customer = User(
-        email="user@shopadmin.io",
-        hashed_password=hash_password("user1234"),
-        full_name="홍길동",
-        role=UserRole.VIEWER,
-        grade=UserGrade.GOLD,
-    )
-    db.add_all([admin, customer])
 
-    keyboard = Product(
-        name="무선 키보드", category="주변기기", price=39000, stock=12, status=ProductStatus.ACTIVE
-    )
-    mouse = Product(
-        name="무선 마우스", category="주변기기", price=25000, stock=30, status=ProductStatus.ACTIVE
-    )
-    monitor = Product(
-        name="27인치 모니터", category="디스플레이", price=210000, stock=0, status=ProductStatus.SOLD_OUT
-    )
-    db.add_all([keyboard, mouse, monitor])
-    db.flush()
+@router.get("/{order_id}", response_model=OrderOut)
+def get_order(
+    order_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    order = db.query(Order).filter(Order.id == order_id).first()
+    if not order:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="주문을 찾을 수 없습니다.")
+    if current_user.role != UserRole.ADMIN and order.user_id != current_user.id:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="접근 권한이 없습니다.")
+    return order
+
+
+@router.post("/", response_model=OrderOut, status_code=status.HTTP_201_CREATED)
+def create_order(
+    order_in: OrderCreate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    subtotal = sum(item.unit_price * item.quantity for item in order_in.items)
+    discount_amount = order_in.discount_amount or 0
+    final_amount = subtotal - discount_amount
 
     order = Order(
-        user_id=customer.id,
-        status=OrderStatus.PAID,
-        subtotal=78000,
-        discount_amount=3900,
-        total=74100,
-        coupon_code=None,
+        user_id=current_user.id,
+        status=OrderStatus.PENDING,
+        subtotal=subtotal,
+        discount_amount=discount_amount,
+        final_amount=final_amount,
+        coupon_code=order_in.coupon_code,
         items=[
-            OrderItem(product_id=keyboard.id, unit_price=39000, quantity=2, line_total=78000),
+            OrderItem(
+                product_id=item.product_id,
+                unit_price=item.unit_price,
+                quantity=item.quantity,
+                line_total=item.unit_price * item.quantity,
+            )
+            for item in order_in.items
         ],
     )
     db.add(order)
     db.commit()
+    db.refresh(order)
+    return order
