@@ -18,6 +18,11 @@ class Settings(BaseSettings):
     environment: str = "development"
     debug: bool = True
 
+    # 서버 런타임 (플랫폼 표준화: 게이트웨이 규격 포트/헬스체크 경로)
+    # 배포 체인(helm values/deployment, Dockerfile, docker-compose, CI)도 함께 갱신 필요
+    server_port: int = 8080
+    health_check_path: str = "/healthz"
+
     # 데이터베이스
     database_url: str = "sqlite:///./shopadmin.db"
 

@@ -39,6 +39,7 @@ app.include_router(orders.router)
 app.include_router(users.router)
 
 
-@app.get("/api/health", tags=["health"])
+@app.get(settings.health_check_path, tags=["health"])
 def health() -> dict[str, str]:
+    """플랫폼 표준 헬스체크 — 경로는 settings.health_check_path(기본 /healthz)."""
     return {"status": "ok", "environment": settings.environment}
