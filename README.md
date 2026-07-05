@@ -35,7 +35,7 @@ sample-project/
 | [기능 요구사항서](docs/requirements.md) | 기능/비기능 요구사항 |
 | [DB 스키마 정의서](docs/db-schema.md) | 테이블·컬럼·Enum 정의 |
 | [API 명세서](docs/api-spec.md) | REST 엔드포인트 계약 |
-| [변경 영향 시나리오](docs/scenarios.md) | 데모 브랜치별 영향 범위 |
+| [평가 시나리오 정답지](docs/eval-scenarios.json) | 데모 브랜치별 변경/전파 정답 라벨 |
 
 ## 로컬 실행
 
@@ -65,14 +65,17 @@ docker compose up --build               # frontend :8080 / backend :8000
 
 ## 변경 영향도 데모 시나리오
 
-각 시나리오는 별도 브랜치로 제공되며, `main` 과의 diff 로 영향 범위를 비교합니다.
-자세한 내용은 [docs/scenarios.md](docs/scenarios.md) 참고.
+이 저장소는 change-analyzer 데모 전용 예시 프로젝트입니다. 각 시나리오는 별도
+브랜치로 제공되며 `main` 과의 diff 로 영향 범위를 비교합니다. 변경 주체·전파
+정답 라벨은 [docs/eval-scenarios.json](docs/eval-scenarios.json) 참고.
 
-| 브랜치 | 변경 트리거 | 영향 |
-|--------|-------------|------|
-| `scenario/req-change` | 요구사항서 신규 요구사항 추가 | 미구현 코드 추적 |
-| `scenario/db-schema-change` | `users` 컬럼 추가 | model→schema→router→type→docs |
-| `scenario/shared-component-change` | 공통 `StatusBadge` props 변경 | 사용하는 전 페이지 |
-| `scenario/api-spec-change` | `/api/orders` 응답 필드 변경 | client→hooks→page, 백엔드 스키마 |
-| `scenario/env-var-change` | 환경 변수 `PAYMENT_API_KEY` 추가 | config→Dockerfile→compose→CI |
-| `scenario/discount-policy-change` | 할인 서비스 변경 | order_service→tests→프론트 표시 |
+| 브랜치 | 변경 주체 | 변경 트리거 | 영향 |
+|--------|-----------|-------------|------|
+| `scenario/stats-endpoint-add` | 기획(PM) | 응답 필드 `sales_count` 추가 | router→FE 타입/훅/페이지 |
+| `scenario/membership-tier` | 백엔드 | PLATINUM 등급 신설(enum) | 할인 매핑 누락(CRITICAL)→FE 타입 |
+| `scenario/api-spec-change` | 설계자+백엔드 | `/api/orders` 응답 `total`→`final_amount` | FE client/hooks/page/zod |
+| `scenario/discount-policy-change` | 백엔드 | 할인 서비스 시그니처·정책 변경 | order_service→tests→FE 표시 |
+| `scenario/domain-mapping-brand` | 설계자 | 신규 brands 도메인+FK 매핑 | schema/router/seed→FE 전반 |
+| `scenario/req-change` | PM(고객 요구) | 요구사항서에 재고 알림 요구 추가 | 미구현 코드 지점 추적 |
+| `scenario/shared-component-change` | 공통 모듈(FE) | `StatusBadge` props 계약 변경 | 사용하는 전 페이지·테스트 |
+| `scenario/devops-port-standardize` | DevOps | 서버 포트/헬스체크 표준화 설정 도입 | helm/Dockerfile/compose/CI |
