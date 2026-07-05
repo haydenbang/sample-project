@@ -24,7 +24,7 @@ def seed(db: Session) -> None:
         hashed_password=hash_password("user1234"),
         full_name="홍길동",
         role=UserRole.VIEWER,
-        grade=UserGrade.GOLD,
+        grade=UserGrade.PLATINUM,
     )
     db.add_all([admin, customer])
 
