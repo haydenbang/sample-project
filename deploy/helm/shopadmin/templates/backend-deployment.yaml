@@ -43,3 +43,7 @@ spec:
                 secretKeyRef:
                   name: shopadmin-backend-secret
                   key: SECRET_KEY
+            - name: SERVER_PORT
+              value: {{ .Values.backend.containerPort | quote }}
+            - name: HEALTH_CHECK_PATH
+              value: {{ .Values.backend.healthPath | quote }}
