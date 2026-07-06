@@ -36,3 +36,11 @@ class ProductListOut(BaseModel):
     total: int
     page: int
     size: int
+
+
+class ProductAiDescriptionOut(BaseModel):
+    """AI 상품 설명 생성 응답. services/ai_description.py 와 동기화."""
+
+    product_id: int
+    description_md: str
+    source: str  # "anthropic" | "fallback"

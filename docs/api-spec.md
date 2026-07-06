@@ -64,6 +64,24 @@
 ### PUT `/api/products/{id}` (ADMIN/STAFF)
 ### DELETE `/api/products/{id}` (ADMIN)
 
+### POST `/api/products/{id}/description/ai` (ADMIN/STAFF)
+상품 정보 기반 AI 소개 문구 생성 (FR-AI-01).
+백엔드가 Anthropic LLM 을 호출하며, `ANTHROPIC_API_KEY` 미설정 시 오프라인 템플릿으로 대체 생성한다.
+
+응답 `200`
+```json
+{
+  "product_id": 1,
+  "description_md": "**무선 키보드**\n\n- 주변기기 카테고리의 인기 상품\n- ...",
+  "source": "fallback"
+}
+```
+
+| 필드 | 설명 |
+|------|------|
+| `description_md` | 마크다운 형식 소개 문구 (프론트에서 `renderMarkdown` 으로 렌더링) |
+| `source` | `anthropic`(LLM 호출) 또는 `fallback`(오프라인 템플릿) |
+
 ---
 
 ## 3. Orders

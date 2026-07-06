@@ -28,6 +28,10 @@ class Settings(BaseSettings):
     # CORS (콤마 구분)
     cors_origins: str = "http://localhost:5173"
 
+    # LLM (Anthropic) — AI 상품 설명 생성 (FR-AI-01)
+    # 미설정 시 services/ai_description.py 가 오프라인 템플릿으로 동작한다.
+    anthropic_api_key: str = ""
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]

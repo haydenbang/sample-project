@@ -18,7 +18,8 @@ ENV ENVIRONMENT=production \
     DATABASE_URL=sqlite:///./shopadmin.db \
     SECRET_KEY=change-me-in-prod \
     ACCESS_TOKEN_EXPIRE_MINUTES=60 \
-    CORS_ORIGINS=http://localhost
+    CORS_ORIGINS=http://localhost \
+    ANTHROPIC_API_KEY=""
 
 EXPOSE 8000
 

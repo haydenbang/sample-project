@@ -17,3 +17,10 @@ export interface ProductListResponse {
   page: number;
   size: number;
 }
+
+// AI 상품 설명 생성 응답. 백엔드 schemas/product.py ProductAiDescriptionOut 과 동기화.
+export interface ProductAiDescription {
+  product_id: number;
+  description_md: string;
+  source: "anthropic" | "fallback";
+}

@@ -7,7 +7,14 @@ from app.common.deps import require_roles
 from app.database import get_db
 from app.models.product import Product, ProductStatus
 from app.models.user import UserRole
-from app.schemas.product import ProductCreate, ProductListOut, ProductOut, ProductUpdate
+from app.schemas.product import (
+    ProductAiDescriptionOut,
+    ProductCreate,
+    ProductListOut,
+    ProductOut,
+    ProductUpdate,
+)
+from app.services import ai_description
 
 router = APIRouter(prefix="/api/products", tags=["products"])
 
@@ -63,6 +70,22 @@ def update_product(
     db.commit()
     db.refresh(product)
     return product
+
+
+@router.post("/{product_id}/description/ai", response_model=ProductAiDescriptionOut)
+def generate_product_description(
+    product_id: int,
+    db: Session = Depends(get_db),
+    _: object = Depends(require_roles(UserRole.ADMIN, UserRole.STAFF)),
+) -> ProductAiDescriptionOut:
+    """상품 정보 기반 AI 소개 문구 생성 (요구사항 FR-AI-01)."""
+    product = db.get(Product, product_id)
+    if product is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="상품을 찾을 수 없습니다.")
+    description_md, source = ai_description.generate_description(product)
+    return ProductAiDescriptionOut(
+        product_id=product.id, description_md=description_md, source=source
+    )
 
 
 @router.delete("/{product_id}", status_code=status.HTTP_204_NO_CONTENT)

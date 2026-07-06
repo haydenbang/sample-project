@@ -2,7 +2,7 @@
 // 엔드포인트/응답 필드가 바뀌면 이 파일과 hooks, types 가 함께 영향받는다.
 
 import type { OrderListResponse } from "../types/order";
-import type { ProductListResponse } from "../types/product";
+import type { ProductAiDescription, ProductListResponse } from "../types/product";
 import type { UserListResponse } from "../types/user";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "/api";
@@ -49,6 +49,11 @@ export const api = {
     const qs = q.toString();
     return request<ProductListResponse>(`/products${qs ? `?${qs}` : ""}`);
   },
+
+  generateProductDescription: (productId: number) =>
+    request<ProductAiDescription>(`/products/${productId}/description/ai`, {
+      method: "POST",
+    }),
 
   getOrders: (params: { status?: string; page?: number } = {}) => {
     const q = new URLSearchParams();

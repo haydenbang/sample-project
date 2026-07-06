@@ -18,6 +18,7 @@ ShopAdmin은 쇼핑몰 운영자가 **상품 / 주문 / 회원**을 관리하는
 |------|-----------|
 | Frontend | Vite + React + TypeScript |
 | Backend | FastAPI + SQLAlchemy (Python) |
+| LLM | Anthropic SDK (AI 상품 설명 생성) |
 | DB | SQLite(개발) / PostgreSQL(운영 가정) |
 | 배포 | Docker, docker-compose |
 | CI/CD | GitHub Actions |
@@ -52,6 +53,12 @@ ShopAdmin은 쇼핑몰 운영자가 **상품 / 주문 / 회원**을 관리하는
 | FR-PRODUCT-03 | 상품은 `DRAFT / ACTIVE / SOLD_OUT / ARCHIVED` 상태를 가진다. | High |
 | FR-PRODUCT-04 | 재고(`stock`)가 0이면 상태가 자동으로 `SOLD_OUT`이 된다. | Medium |
 | FR-PRODUCT-05 | 카테고리별로 상품을 필터링한다. | Low |
+
+### FR-AI: AI 지원 기능
+
+| ID | 요구사항 | 우선순위 |
+|----|----------|----------|
+| FR-AI-01 | 상품 정보를 기반으로 AI(LLM)가 상품 소개 문구(마크다운)를 생성한다. API 키 미설정 시 오프라인 템플릿으로 대체한다. | Low |
 
 ### FR-ORDER: 주문 관리
 
@@ -112,11 +119,15 @@ ShopAdmin은 쇼핑몰 운영자가 **상품 / 주문 / 회원**을 관리하는
 
 | 시나리오 브랜치 | 변경 트리거 | 영향 받는 영역 |
 |-----------------|-------------|----------------|
+| `scenario/stats-endpoint-add` | 응답 스키마 필드 추가 | router, frontend type |
+| `scenario/membership-tier` | 회원 등급 Enum 추가 | 할인 서비스, frontend type |
+| `scenario/api-spec-change` | FastAPI API 스펙 변경 | frontend type·페이지·zod 스키마 |
+| `scenario/discount-policy-change` | 백엔드 공통 서비스(할인) 변경 | order_service, 테스트 |
+| `scenario/domain-mapping-brand` | 신규 도메인(brand) 추가 | schema, router, seed, frontend type |
 | `scenario/req-change` | 요구사항서만 변경/추가 | 미구현 코드(요구사항↔구현 추적) |
-| `scenario/db-schema-change` | DB 스키마(모델) 변경 | schema, router, frontend type, docs |
-| `scenario/shared-component-change` | 프론트 공통 컴포넌트 수정 | 해당 컴포넌트를 쓰는 전 페이지 |
-| `scenario/api-spec-change` | FastAPI API 스펙 변경 | frontend api client·hooks, 연관 백엔드 로직 |
-| `scenario/env-var-change` | Docker 환경 변수 추가 | Dockerfile, docker-compose, config, CI |
-| `scenario/discount-policy-change` | 백엔드 공통 서비스(할인) 변경 | order_service, 테스트, 프론트 표시 로직 |
+| `scenario/shared-component-change` | 프론트 공통 컴포넌트 수정 | 해당 컴포넌트를 쓰는 전 페이지·테스트 |
+| `scenario/devops-port-standardize` | 앱 서버 포트/헬스체크 설정 도입 | helm, Dockerfile, compose, CI |
+| `scenario/llm-sdk-upgrade` | LLM SDK(anthropic) 메이저 버전 상향 | ai_description 서비스, 테스트 (Messages API 전환) |
+| `scenario/frontend-security-upgrade` | 프론트 라이브러리(marked) 보안 패치 상향 | markdown 유틸, 테스트, ProductsPage |
 
-각 시나리오의 상세 영향 분석은 [docs/scenarios.md](scenarios.md) 참고.
+각 시나리오의 변경/전파 정답 라벨은 [docs/eval-scenarios.json](eval-scenarios.json) 참고.
