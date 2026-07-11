@@ -19,7 +19,7 @@ sample-project/
 ├── frontend/              # Vite + React + TS + vitest
 │   ├── src/
 │   │   ├── components/common/  # StatusBadge·PageHeader·DataTable (공통)
-│   │   ├── pages/ hooks/ types/ api/ utils/
+│   │   ├── pages/ hooks/ types/ api/ utils/ validation/
 │   │   └── __tests__/
 │   ├── Dockerfile
 │   └── nginx.conf
@@ -35,6 +35,8 @@ sample-project/
 | [기능 요구사항서](docs/requirements.md) | 기능/비기능 요구사항 |
 | [DB 스키마 정의서](docs/db-schema.md) | 테이블·컬럼·Enum 정의 |
 | [API 명세서](docs/api-spec.md) | REST 엔드포인트 계약 |
+| [애플리케이션 설계서](docs/architecture.md) | 시스템 구성·레이어 책임·배포 토폴로지 |
+| [디자인 가이드](docs/design-guide.md) | 색상 토큰·배지 톤 팔레트·변경 절차 |
 | [평가 시나리오 정답지](docs/eval-scenarios.json) | 데모 브랜치별 변경/전파 정답 라벨 |
 
 ## 로컬 실행

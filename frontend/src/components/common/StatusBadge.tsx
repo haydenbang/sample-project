@@ -4,6 +4,11 @@
 
 import "./StatusBadge.css";
 
+// 배지 톤 팔레트 — docs/design-guide.md §2 와 1:1.
+// 톤을 추가/삭제하면 StatusBadge.css 의 .status-badge--{tone} 클래스와
+// 디자인 가이드가 함께 바뀌어야 한다. (scenario/design-badge-variant)
+export type BadgeTone = "neutral" | "info" | "success" | "warning" | "danger";
+
 export interface StatusBadgeProps {
   /** 표시할 상태 코드 (예: ACTIVE, PAID, VIP) */
   status: string;
@@ -11,8 +16,8 @@ export interface StatusBadgeProps {
   label?: string;
 }
 
-// 상태 코드 -> 색상 톤(CSS 클래스 접미사) 매핑
-const TONE: Record<string, string> = {
+// 상태 코드 -> 색상 톤 매핑 (docs/design-guide.md §3)
+const TONE: Record<string, BadgeTone> = {
   // product
   DRAFT: "neutral",
   ACTIVE: "success",
@@ -32,7 +37,7 @@ const TONE: Record<string, string> = {
 };
 
 export function StatusBadge({ status, label }: StatusBadgeProps) {
-  const tone = TONE[status] ?? "neutral";
+  const tone: BadgeTone = TONE[status] ?? "neutral";
   return (
     <span className={`status-badge status-badge--${tone}`} data-testid="status-badge">
       {label ?? status}
