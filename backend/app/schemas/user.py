@@ -1,30 +1,34 @@
-"""회원 API 스키마. db-schema.md / models/user.py 와 동기화."""
+import { z } from "zod";
 
-from datetime import datetime
+export const UserRoleSchema = z.enum(["admin", "user"]);
+export const UserGradeSchema = z.enum(["BRONZE", "SILVER", "GOLD", "VIP"]);
 
-from pydantic import BaseModel, ConfigDict, EmailStr
+export const UserOutSchema = z.object({
+  id: z.number().int(),
+  email: z.string().email(),
+  full_name: z.string(),
+  role: UserRoleSchema,
+  grade: UserGradeSchema,
+  is_active: z.boolean(),
+  created_at: z.string().datetime(),
+});
 
-from app.models.user import UserGrade, UserRole
+export const UserListOutSchema = z.object({
+  items: z.array(UserOutSchema),
+  total: z.number().int(),
+  page: z.number().int(),
+  size: z.number().int(),
+});
 
+export const UserGradeUpdateSchema = z.object({
+  grade: UserGradeSchema,
+});
 
-class UserOut(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
+export const OrderOutSchema = z.object({});
 
-    id: int
-    email: EmailStr
-    full_name: str
-    role: UserRole
-    grade: UserGrade
-    is_active: bool
-    created_at: datetime
-
-
-class UserListOut(BaseModel):
-    items: list[UserOut]
-    total: int
-    page: int
-    size: int
-
-
-class UserGradeUpdate(BaseModel):
-    grade: UserGrade
+export type UserRole = z.infer<typeof UserRoleSchema>;
+export type UserGrade = z.infer<typeof UserGradeSchema>;
+export type UserOut = z.infer<typeof UserOutSchema>;
+export type UserListOut = z.infer<typeof UserListOutSchema>;
+export type UserGradeUpdate = z.infer<typeof UserGradeUpdateSchema>;
+export type OrderOut = z.infer<typeof OrderOutSchema>;

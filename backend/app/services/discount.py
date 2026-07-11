@@ -13,6 +13,7 @@ GRADE_DISCOUNT_RATE: dict[UserGrade, float] = {
     UserGrade.SILVER: 0.03,
     UserGrade.GOLD: 0.05,
     UserGrade.VIP: 0.10,
+    UserGrade.PLATINUM: 0.15,
 }
 
 # 데모용 쿠폰 테이블: code -> (종류, 값)
@@ -25,7 +26,9 @@ COUPONS: dict[str, tuple[str, int]] = {
 
 def grade_discount(subtotal: int, grade: UserGrade) -> int:
     """회원 등급 할인액(원)을 반환한다."""
-    rate = GRADE_DISCOUNT_RATE.get(grade, 0.0)
+    if grade not in GRADE_DISCOUNT_RATE:
+        raise ValueError(f"지원하지 않는 등급: {grade}")
+    rate = GRADE_DISCOUNT_RATE[grade]
     return int(subtotal * rate)
 
 

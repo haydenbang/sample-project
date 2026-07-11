@@ -34,7 +34,7 @@ users (1) ────< (N) orders (1) ────< (N) order_items >───�
 | `hashed_password` | VARCHAR(255) | NOT NULL | 해시된 비밀번호 |
 | `full_name` | VARCHAR(100) | NOT NULL | 회원 이름 |
 | `role` | VARCHAR(20) | NOT NULL, DEFAULT `'VIEWER'` | 권한: ADMIN/STAFF/VIEWER |
-| `grade` | VARCHAR(20) | NOT NULL, DEFAULT `'BRONZE'` | 등급: BRONZE/SILVER/GOLD/VIP |
+| `grade` | VARCHAR(20) | NOT NULL, DEFAULT `'BRONZE'` | 등급: BRONZE/SILVER/GOLD/PLATINUM/VIP |
 | `is_active` | BOOLEAN | NOT NULL, DEFAULT `true` | 활성 여부 |
 | `created_at` | DATETIME | NOT NULL, DEFAULT now | 생성 시각 |
 
@@ -59,7 +59,7 @@ users (1) ────< (N) orders (1) ────< (N) order_items >───�
 | `status` | VARCHAR(20) | NOT NULL, DEFAULT `'PENDING'` | PENDING/PAID/SHIPPED/DELIVERED/CANCELLED |
 | `subtotal` | INTEGER | NOT NULL | 할인 전 합계 |
 | `discount_amount` | INTEGER | NOT NULL, DEFAULT 0 | 적용 할인액 |
-| `total` | INTEGER | NOT NULL | 최종 결제 금액 |
+| `final_amount` | INTEGER | NOT NULL | 최종 결제 금액 |
 | `coupon_code` | VARCHAR(50) | NULL | 사용 쿠폰 코드 |
 | `created_at` | DATETIME | NOT NULL, DEFAULT now | 생성 시각 |
 
@@ -94,7 +94,7 @@ users (1) ────< (N) orders (1) ────< (N) order_items >───�
 | Enum | 값 |
 |------|-----|
 | `UserRole` | ADMIN, STAFF, VIEWER |
-| `UserGrade` | BRONZE, SILVER, GOLD, VIP |
+| `UserGrade` | BRONZE, SILVER, GOLD, PLATINUM, VIP |
 | `ProductStatus` | DRAFT, ACTIVE, SOLD_OUT, ARCHIVED |
 | `OrderStatus` | PENDING, PAID, SHIPPED, DELIVERED, CANCELLED |
 
