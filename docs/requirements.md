@@ -126,6 +126,7 @@ ShopAdmin은 쇼핑몰 운영자가 **상품 / 주문 / 회원**을 관리하는
 | ② | `scenario/membership-api-revamp` | 백엔드 | 멤버십 개편 — 등급 Enum 추가 + 주문 응답 스펙 변경(total→final_amount) | 할인 서비스·테스트, 프론트 user/order 타입·zod·페이지, API/DB 문서 |
 | ③ | `scenario/common-card-refactor` | 공통 개발자 | 기반 공통 컴포넌트(CardItem) props 계약 개편 | 파생 카드(ProductCard·UserCard)→대시보드 연쇄, 테스트 |
 | ④ | `scenario/frontend-security-upgrade` | 보안/프론트 | 라이브러리(marked) 보안 패치 메이저 상향 | markdown 유틸, 테스트, ProductsPage |
+| ④ | `scenario/llm-sdk-upgrade` | 백엔드 | 오픈소스 SDK(anthropic) 일반 메이저 버전업 | AI 설명·도우미 챗 서비스, 테스트 (Messages API 전환) |
 | ⑤ | `scenario/devops-port-standardize` | DevOps | 앱 서버 포트/헬스체크 설정 도입 | helm, Dockerfile, compose, CI |
 
 각 시나리오의 변경/전파 정답 라벨은 [docs/eval-scenarios.json](eval-scenarios.json) 참고.

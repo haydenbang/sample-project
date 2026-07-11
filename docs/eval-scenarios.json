@@ -117,6 +117,24 @@
       "who_changed": "DevOps 개발자",
       "why_changed": "DevOps 발원 — 인프라 배포 체인 전파(데모 ⑤)",
       "notes": "앱 설정 변경이 helm values/deployment·Dockerfile·compose·CI에 미반영 — devops 역할 브리핑과 인프라 수정 코드 제안 검증용"
+    },
+    {
+      "name": "llm-sdk-upgrade",
+      "base_ref": "main",
+      "head_ref": "scenario/llm-sdk-upgrade",
+      "changed_files": [
+        "backend/requirements.txt",
+        "docs/upgrade-notes/anthropic-sdk-migration.md"
+      ],
+      "expected_impacts": [
+        "backend/app/services/ai_description.py",
+        "backend/app/services/assistant_chat.py",
+        "backend/tests/test_ai_description.py"
+      ],
+      "change_type": "DEPENDENCY_UPGRADED",
+      "description": "오픈소스 LLM SDK(anthropic) 메이저 버전업 — Text Completions→Messages API 전환 필요",
+      "why_changed": "오픈소스 버전업 발원(데모 ④) — 취약점이 아닌 일반 버전업의 코드 수정 범위 산정",
+      "notes": "버전만 상향한 상태 — legacy API(completions·HUMAN_PROMPT·claude-2)를 쓰는 서비스 2곳과 테스트가 미수정. 수정 범위 산정이 데모 포인트"
     }
   ]
 }
