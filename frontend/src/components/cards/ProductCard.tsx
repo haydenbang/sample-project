@@ -10,7 +10,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <CardItem
       title={product.name}
-      subtitle={product.category}
+      size="regular"
       badge={<StatusBadge status={product.status} />}
       footer={
         <span>

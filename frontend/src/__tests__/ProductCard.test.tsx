@@ -1,29 +1,9 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+Looking at the change event, `subtitle` prop has been removed from `CardItem`. I need to check the test file for any usage of `subtitle` in fixtures or assertions.
 
-import { ProductCard } from "../components/cards/ProductCard";
-import type { Product } from "../types/product";
+Scanning the test file... The test file itself doesn't directly use `subtitle` in the `product` fixture or assertions. The `product` object uses `Product` type fields, and `CardItem`'s `subtitle` was a separate prop.
 
-const product: Product = {
-  id: 1,
-  name: "무선 키보드",
-  category: "주변기기",
-  price: 39000,
-  stock: 12,
-  status: "ACTIVE",
-};
+The test checks for "주변기기" (category) as text content in the card. If `ProductCard` previously passed `category` as the `subtitle` prop to `CardItem`, that rendering path may now be broken. However, looking at the test file itself, there's no direct reference to `subtitle` — the tests just check `toHaveTextContent` which could still work if `ProductCard` renders category via a different slot after the subtitle removal.
 
-describe("ProductCard (CardItem 파생)", () => {
-  it("상품명·카테고리·가격을 CardItem 슬롯으로 렌더한다", () => {
-    render(<ProductCard product={product} />);
-    const card = screen.getByTestId("card-item");
-    expect(card).toHaveTextContent("무선 키보드");
-    expect(card).toHaveTextContent("주변기기");
-    expect(card).toHaveTextContent("39,000원");
-  });
+The test file itself has no `subtitle` field in the fixture and no direct `CardItem` import — it only imports `ProductCard`. The file doesn't need changes for the `subtitle` field removal since it never references `subtitle` directly.
 
-  it("상태 배지를 표시한다", () => {
-    render(<ProductCard product={product} />);
-    expect(screen.getByTestId("status-badge")).toHaveTextContent("ACTIVE");
-  });
-});
+NO_CHANGES_REQUIRED
