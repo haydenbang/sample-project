@@ -59,6 +59,7 @@ ShopAdmin은 쇼핑몰 운영자가 **상품 / 주문 / 회원**을 관리하는
 | ID | 요구사항 | 우선순위 |
 |----|----------|----------|
 | FR-AI-01 | 상품 정보를 기반으로 AI(LLM)가 상품 소개 문구(마크다운)를 생성한다. API 키 미설정 시 오프라인 템플릿으로 대체한다. | Low |
+| FR-AI-02 | 운영자가 화면 사용법·할인 정책을 AI 챗(운영 도우미)으로 질의할 수 있다. 대화 이력 기반 멀티턴을 지원하며 API 키 미설정 시 규칙 기반 응답으로 대체한다. | Low |
 
 ### FR-ORDER: 주문 관리
 
@@ -129,5 +130,6 @@ ShopAdmin은 쇼핑몰 운영자가 **상품 / 주문 / 회원**을 관리하는
 | `scenario/devops-port-standardize` | 앱 서버 포트/헬스체크 설정 도입 | helm, Dockerfile, compose, CI |
 | `scenario/llm-sdk-upgrade` | LLM SDK(anthropic) 메이저 버전 상향 | ai_description 서비스, 테스트 (Messages API 전환) |
 | `scenario/frontend-security-upgrade` | 프론트 라이브러리(marked) 보안 패치 상향 | markdown 유틸, 테스트, ProductsPage |
+| `scenario/design-badge-variant` | 디자인 가이드 배지 톤(beta) 신설 | StatusBadge(BadgeTone)·CSS·테스트·사용 페이지 |
 
 각 시나리오의 변경/전파 정답 라벨은 [docs/eval-scenarios.json](eval-scenarios.json) 참고.

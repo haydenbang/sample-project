@@ -2,6 +2,7 @@
 
 import { NavLink, Navigate, Route, Routes } from "react-router-dom";
 
+import { AssistantPage } from "./pages/AssistantPage";
 import { OrdersPage } from "./pages/OrdersPage";
 import { ProductsPage } from "./pages/ProductsPage";
 import { UsersPage } from "./pages/UsersPage";
@@ -15,6 +16,7 @@ export default function App() {
           <NavLink to="/products">상품</NavLink>
           <NavLink to="/orders">주문</NavLink>
           <NavLink to="/users">회원</NavLink>
+          <NavLink to="/assistant">도우미</NavLink>
         </nav>
       </aside>
       <main className="app__content">
@@ -23,6 +25,7 @@ export default function App() {
           <Route path="/products" element={<ProductsPage />} />
           <Route path="/orders" element={<OrdersPage />} />
           <Route path="/users" element={<UsersPage />} />
+          <Route path="/assistant" element={<AssistantPage />} />
         </Routes>
       </main>
     </div>

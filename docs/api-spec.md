@@ -151,7 +151,28 @@
 
 ---
 
-## 5. 공통 에러 응답
+## 5. Assistant
+
+### POST `/api/assistant/chat` (로그인 필요)
+
+운영 도우미 챗 (FR-AI-02). 대화 이력 전체를 보내면 다음 응답 1건을 돌려준다(서버 무상태).
+
+요청:
+
+```json
+{ "messages": [ { "role": "user", "content": "VIP 할인 정책 알려줘" } ] }
+```
+
+응답 `200`:
+
+```json
+{ "reply": "할인 정책은 …", "source": "anthropic" }
+```
+
+- `source`: `anthropic`(LLM 생성) | `fallback`(API 키 미설정 시 규칙 응답)
+- `messages`는 1~20건, 각 content 최대 2000자
+
+## 6. 공통 에러 응답
 
 ```json
 { "detail": "에러 메시지" }

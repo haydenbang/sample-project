@@ -1,6 +1,7 @@
 // API 클라이언트. docs/api-spec.md 의 엔드포인트 계약을 따른다.
 // 엔드포인트/응답 필드가 바뀌면 이 파일과 hooks, types 가 함께 영향받는다.
 
+import type { ChatMessage, ChatReply } from "../types/assistant";
 import type { OrderListResponse } from "../types/order";
 import type { ProductAiDescription, ProductListResponse } from "../types/product";
 import type { UserListResponse } from "../types/user";
@@ -49,6 +50,12 @@ export const api = {
     const qs = q.toString();
     return request<ProductListResponse>(`/products${qs ? `?${qs}` : ""}`);
   },
+
+  assistantChat: (messages: ChatMessage[]) =>
+    request<ChatReply>("/assistant/chat", {
+      method: "POST",
+      body: JSON.stringify({ messages }),
+    }),
 
   generateProductDescription: (productId: number) =>
     request<ProductAiDescription>(`/products/${productId}/description/ai`, {

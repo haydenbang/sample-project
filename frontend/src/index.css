@@ -23,3 +23,43 @@ body {
 .app__nav a:hover { background: #323f4b; }
 .app__nav a.active { background: #3b82f6; color: #fff; }
 .app__content { flex: 1; padding: 24px 32px; }
+
+/* 운영 도우미 챗 (AssistantPage) — 색상은 docs/design-guide.md §1 토큰 준수 */
+.chat { max-width: 720px; }
+.chat__history {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 16px;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.chat__empty { color: #90a4ae; margin: auto; }
+.chat__bubble {
+  max-width: 80%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  white-space: pre-wrap;
+}
+.chat__bubble--user { align-self: flex-end; background: #3b82f6; color: #fff; }
+.chat__bubble--assistant { align-self: flex-start; background: #eceff1; color: #212121; }
+.chat__form { display: flex; gap: 8px; margin-top: 12px; }
+.chat__input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #cfd8dc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.chat__send {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #3b82f6;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chat__send:disabled { background: #cbd5e1; cursor: not-allowed; }
