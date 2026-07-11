@@ -32,6 +32,7 @@
 | `success` | `#e6f4ea` | `#1e7e34` | 완료·활성·최상위 등급 |
 | `warning` | `#fff4e5` | `#b26a00` | 대기·주의 |
 | `danger` | `#fdecea` | `#c62828` | 품절·취소 |
+| `lowstock` | `#fff3e0` | `#e65100` | 재고 부족 경고 (FR-PRODUCT-06) |
 
 ## 3. 상태 코드 → 톤 매핑
 
@@ -42,6 +43,7 @@
 | 상품 | DRAFT / ARCHIVED | neutral |
 | 상품 | ACTIVE | success |
 | 상품 | SOLD_OUT | danger |
+| 상품 | LOW_STOCK | lowstock |
 | 주문 | PENDING | warning |
 | 주문 | PAID / SHIPPED | info |
 | 주문 | DELIVERED | success |

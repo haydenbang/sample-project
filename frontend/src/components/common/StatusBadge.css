@@ -11,3 +11,4 @@
 .status-badge--info { background: #e7f0fd; color: #1565c0; }
 .status-badge--warning { background: #fff4e5; color: #b26a00; }
 .status-badge--danger { background: #fdecea; color: #c62828; }
+.status-badge--lowstock { background: #fff3e0; color: #e65100; }
