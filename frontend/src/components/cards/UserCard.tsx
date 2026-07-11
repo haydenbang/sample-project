@@ -9,9 +9,9 @@ export function UserCard({ user }: { user: User }) {
   return (
     <CardItem
       title={user.full_name}
-      subtitle={user.email}
+      size="regular"
       badge={<StatusBadge status={user.grade} />}
-      footer={<span>{user.role} · {user.is_active ? "활성" : "비활성"}</span>}
+      footer={<span>{user.email} · {user.role} · {user.is_active ? "활성" : "비활성"}</span>}
     />
   );
 }

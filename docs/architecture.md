@@ -43,7 +43,7 @@
 ```
 pages/*  ──uses──>  hooks/*  ──calls──>  api/client.ts  ──HTTP──>  backend
    │
-   └─renders─>  components/common/*  (DataTable · PageHeader · StatusBadge)
+   └─renders─>  components/common/*  (DataTable · PageHeader · StatusBadge · CardItem)
                 types/*  ·  validation/*.schema.ts (zod)
 ```
 
@@ -56,6 +56,17 @@ pages/*  ──uses──>  hooks/*  ──calls──>  api/client.ts  ──HT
 | `validation/` | zod 런타임 검증 스키마 | types/ 와 동일 형태 유지 |
 | `components/common/` | 전 페이지 공용 기반 컴포넌트 — props 변경은 파생·사용처 전체 파급 | docs/design-guide.md |
 | `components/cards/` | 도메인 카드 — 공통 `CardItem` 파생(조합) 계층 | components/common/CardItem |
+
+### CardItem 컴포넌트 계약 (components/common/CardItem)
+
+`CardItem`은 카드 표현의 기본 단위로, `size`와 `description` 필드를 통해 표시 스타일과 설명을 제어한다.
+
+| 속성 | 타입 | 필수 | 설명 |
+|------|------|------|------|
+| `size` | `"compact" \| "regular"` | ✓ | 카드 크기: compact는 한 줄 요약, regular는 전체 정보 표시 |
+| `description` | `string` | — | 추가 설명 텍스트(선택) |
+
+> `subtitle` 필드는 제거되었다. `description`을 대신 사용하여 카드 하단 설명을 표시한다.
 
 ## 4. 대표 데이터 흐름 — 주문 목록 조회
 
@@ -73,7 +84,7 @@ OrdersPage → useOrders() → api.getOrders()
 | 컨테이너 | `backend/Dockerfile` · `frontend/Dockerfile`(nginx) | 서비스별 이미지 |
 | 로컬 통합 | `docker-compose.yml` | backend + frontend 동시 기동 |
 | 운영 배포 | `deploy/helm/shopadmin/` | Deployment/Service/values — 포트·env 주입 |
-| CI | `ci/ci.yml` | 백엔드 pytest → 프론트 tsc/vitest → 이미지 빌드 |
+| CI | `ci/ci.yml` | 백엔드 pytest → 프론 tsc/vitest → 이미지 빌드 |
 | 스크립트 | `scripts/deploy.sh` | 이미지 태깅·helm upgrade |
 
 > 포트/환경변수 규약이 바뀌면 위 5개 구성이 함께 영향을 받는다.
@@ -85,5 +96,5 @@ OrdersPage → useOrders() → api.getOrders()
   키 미설정 시 오프라인 폴백으로 동작해 데모·CI가 외부 의존 없이 돈다.
 - **enum의 단일 출처는 models/** — schemas·프론트 types·StatusBadge 매핑은
   models 의 enum을 따라간다(docs/db-schema.md §4).
-- **공통 컴포넌트 계약 변경은 breaking** — StatusBadge 등의 props 변경은
+- **공통 컴포넌트 계약 변경은 breaking** — CardItem, StatusBadge 등의 props 변경은
   전 페이지 회귀 확인이 필요하다(docs/design-guide.md §5).

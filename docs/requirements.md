@@ -85,7 +85,7 @@ ShopAdmin은 쇼핑몰 운영자가 **상품 / 주문 / 회원**을 관리하는
 |----|----------|----------|
 | FR-DASH-01 | 모든 목록 화면은 공통 컴포넌트(`PageHeader`, `DataTable`, `StatusBadge`)를 사용한다. | High |
 | FR-DASH-02 | 상태 값은 `StatusBadge` 공통 컴포넌트로 일관되게 표시한다. | Medium |
-| FR-DASH-03 | 대시보드는 공통 `CardItem` 파생 도메인 카드(`ProductCard`·`UserCard`)로 최근 상품/회원을 요약 표시한다. | Medium |
+| FR-DASH-03 | 대시보드는 공통 `CardItem` 파생 도메인 카드(`ProductCard`·`UserCard`)로 최근 상품/회원을 요약 표시한다. 각 카드는 컴팩트/정규 크기를 지원하며, 제목 외에 설명(description) 항목을 선택적으로 포함할 수 있다. | Medium |
 
 ---
 
@@ -123,7 +123,7 @@ ShopAdmin은 쇼핑몰 운영자가 **상품 / 주문 / 회원**을 관리하는
 |------|-----------------|-----------|-------------|----------------|
 | ① | `scenario/plan-design-change` | PM/기획 + 디자이너 | 재고 부족 알림 요구사항(FR-PRODUCT-06/07) + lowstock 배지 톤 신설 | 미구현 백엔드(모델·라우터)·프론트(페이지·훅), StatusBadge 테스트 |
 | ② | `scenario/membership-api-revamp` | 백엔드 | 멤버십 개편 — 등급 Enum 추가 + 주문 응답 스펙 변경(total→final_amount) | 할인 서비스·테스트, 프론트 user/order 타입·zod·페이지, API/DB 문서 |
-| ③ | `scenario/common-card-refactor` | 공통 개발자 | 기반 공통 컴포넌트(CardItem) props 계약 개편 | 파생 카드(ProductCard·UserCard)→대시보드 연쇄, 테스트 |
+| ③ | `scenario/common-card-refactor` | 공통 개발자 | 기반 공통 컴포넌트(CardItem) props 계약 개편 — size 필수 속성 신설 및 subtitle 제거, description 선택 속성 신설 | 파생 카드(ProductCard·UserCard)→대시보드 연쇄, 테스트 |
 | ④ | `scenario/dependency-upgrade` | 보안 + 백엔드 | 의존성 동시 상향 — marked 보안 패치(CVE) + anthropic SDK 일반 메이저 버전업 | FE markdown 유틸·테스트·페이지, BE LLM 서비스 2곳·테스트 |
 | ⑤ | `scenario/devops-port-standardize` | DevOps | 앱 서버 포트/헬스체크 설정 도입 | helm, Dockerfile, compose, CI |
 
