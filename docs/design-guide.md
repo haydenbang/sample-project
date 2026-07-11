@@ -60,6 +60,7 @@
 | 배지 | radius 999px · 12px · 600 weight (`StatusBadge.css`) |
 | 콘텐츠 여백 | 24px(상하) × 32px(좌우) — `.app__content` |
 | 표 | DataTable 공통 컴포넌트만 사용 — 페이지별 커스텀 표 금지 |
+| 카드 | 페이지는 `CardItem`을 직접 쓰지 않고 도메인 카드(`components/cards/`) 파생으로만 사용 |
 
 ## 5. 변경 절차 (디자이너 → 개발 파급 경로)
 

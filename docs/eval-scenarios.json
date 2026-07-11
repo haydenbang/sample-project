@@ -198,6 +198,24 @@
       "description": "디자이너가 배지 톤 팔레트에 beta 톤 신설(BadgeTone 유니온 확장)",
       "why_changed": "디자인 가이드 §2/§3 — 베타 상품 표기 요구",
       "notes": "additive 변경 — 사용 페이지·테스트가 새 톤을 아직 모르는 상태"
+    },
+    {
+      "name": "common-card-refactor",
+      "base_ref": "main",
+      "head_ref": "scenario/common-card-refactor",
+      "changed_files": [
+        "frontend/src/components/common/CardItem.tsx",
+        "frontend/src/components/common/CardItem.css"
+      ],
+      "expected_impacts": [
+        "frontend/src/components/cards/ProductCard.tsx",
+        "frontend/src/components/cards/UserCard.tsx",
+        "frontend/src/__tests__/CardItem.test.tsx"
+      ],
+      "change_type": "STRUCTURE_CHANGED",
+      "description": "기반 공통 컴포넌트 CardItem props 계약 개편(subtitle→description, 필수 size 추가)",
+      "why_changed": "카드 밀도 옵션 도입 — 디자인 시스템 정비",
+      "notes": "파생 카드 2종과 테스트가 구 계약을 사용 중 — 대시보드까지 2단 연쇄 파급되는 SI 공통 컴포넌트 패턴"
     }
   ]
 }

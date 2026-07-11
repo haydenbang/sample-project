@@ -85,6 +85,7 @@ ShopAdmin은 쇼핑몰 운영자가 **상품 / 주문 / 회원**을 관리하는
 |----|----------|----------|
 | FR-DASH-01 | 모든 목록 화면은 공통 컴포넌트(`PageHeader`, `DataTable`, `StatusBadge`)를 사용한다. | High |
 | FR-DASH-02 | 상태 값은 `StatusBadge` 공통 컴포넌트로 일관되게 표시한다. | Medium |
+| FR-DASH-03 | 대시보드는 공통 `CardItem` 파생 도메인 카드(`ProductCard`·`UserCard`)로 최근 상품/회원을 요약 표시한다. | Medium |
 
 ---
 
@@ -131,5 +132,6 @@ ShopAdmin은 쇼핑몰 운영자가 **상품 / 주문 / 회원**을 관리하는
 | `scenario/llm-sdk-upgrade` | LLM SDK(anthropic) 메이저 버전 상향 | ai_description 서비스, 테스트 (Messages API 전환) |
 | `scenario/frontend-security-upgrade` | 프론트 라이브러리(marked) 보안 패치 상향 | markdown 유틸, 테스트, ProductsPage |
 | `scenario/design-badge-variant` | 디자인 가이드 배지 톤(beta) 신설 | StatusBadge(BadgeTone)·CSS·테스트·사용 페이지 |
+| `scenario/common-card-refactor` | 기반 공통 컴포넌트(CardItem) props 계약 개편 | 파생 카드(ProductCard·UserCard)→대시보드 연쇄, 테스트 |
 
 각 시나리오의 변경/전파 정답 라벨은 [docs/eval-scenarios.json](eval-scenarios.json) 참고.

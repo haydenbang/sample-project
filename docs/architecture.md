@@ -54,7 +54,8 @@ pages/*  ──uses──>  hooks/*  ──calls──>  api/client.ts  ──HT
 | `api/client.ts` | 엔드포인트 계약의 단일 지점 | docs/api-spec.md |
 | `types/` | 응답 타입 — 백엔드 schemas와 1:1 | backend/app/schemas/ |
 | `validation/` | zod 런타임 검증 스키마 | types/ 와 동일 형태 유지 |
-| `components/common/` | 전 페이지 공용 컴포넌트 — props 변경은 전 사용처 파급 | docs/design-guide.md |
+| `components/common/` | 전 페이지 공용 기반 컴포넌트 — props 변경은 파생·사용처 전체 파급 | docs/design-guide.md |
+| `components/cards/` | 도메인 카드 — 공통 `CardItem` 파생(조합) 계층 | components/common/CardItem |
 
 ## 4. 대표 데이터 흐름 — 주문 목록 조회
 

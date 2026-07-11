@@ -18,7 +18,8 @@ sample-project/
 │   └── requirements*.txt
 ├── frontend/              # Vite + React + TS + vitest
 │   ├── src/
-│   │   ├── components/common/  # StatusBadge·PageHeader·DataTable (공통)
+│   │   ├── components/common/  # StatusBadge·PageHeader·DataTable·CardItem (공통 기반)
+│   │   ├── components/cards/   # ProductCard·UserCard (CardItem 파생 도메인 카드)
 │   │   ├── pages/ hooks/ types/ api/ utils/ validation/
 │   │   └── __tests__/
 │   ├── Dockerfile

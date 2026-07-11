@@ -63,3 +63,11 @@ body {
   cursor: pointer;
 }
 .chat__send:disabled { background: #cbd5e1; cursor: not-allowed; }
+
+/* 대시보드 카드 그리드 (DashboardPage) */
+.dashboard__section-title { font-size: 15px; margin: 20px 0 10px; color: #37474f; }
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}

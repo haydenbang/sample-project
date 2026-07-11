@@ -1,0 +1,24 @@
+.card-item {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card-item__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.card-item__title { margin: 0; font-size: 15px; }
+.card-item__subtitle { margin: 2px 0 0; font-size: 12px; color: #78909c; }
+.card-item__body { font-size: 13px; color: #455a64; }
+.card-item__footer {
+  border-top: 1px solid #eceff1;
+  padding-top: 8px;
+  font-size: 12px;
+  color: #607d8b;
+}
