@@ -3,7 +3,7 @@
 // marked v2 API(default export + sanitize 옵션)를 사용한다.
 // marked 를 v4+ 로 올리면 default export 와 sanitize/sanitizer 옵션이 제거되어
 // 이 파일과 사용처(ProductsPage), 테스트가 함께 영향받는다.
-// (변경 영향도 데모: scenario/frontend-security-upgrade)
+// (변경 영향도 데모: scenario/dependency-upgrade)
 
 import marked from "marked";
 

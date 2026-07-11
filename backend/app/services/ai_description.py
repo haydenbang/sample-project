@@ -2,7 +2,7 @@
 
 Anthropic Python SDK(0.3.x)의 **Text Completions API** 를 사용한다.
 SDK 메이저 버전을 올리면 Messages API 전환이 필요해 이 파일과 테스트가 함께 영향받는다.
-(변경 영향도 데모: scenario/llm-sdk-upgrade)
+(변경 영향도 데모: scenario/dependency-upgrade)
 
 ANTHROPIC_API_KEY 가 없으면(로컬 개발/CI) 오프라인 템플릿으로 대체 생성한다.
 """

@@ -1,6 +1,6 @@
 // 주문 목록 페이지.
 // 공통 컴포넌트와 useOrders 훅을 사용한다.
-// 주문 응답 필드(total 등)에 의존한다. (scenario/api-spec-change)
+// 주문 응답 필드(total 등)에 의존한다. (scenario/membership-api-revamp)
 
 import { DataTable, type Column } from "../components/common/DataTable";
 import { PageHeader } from "../components/common/PageHeader";

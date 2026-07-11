@@ -2,7 +2,7 @@
 
 요구사항서(docs/requirements.md §3)의 비즈니스 규칙을 구현한다.
 이 함수의 시그니처/규칙을 바꾸면 order_service, 테스트, 프론트 금액 표시가 영향받는다.
-(변경 영향도 데모: scenario/discount-policy-change)
+(변경 영향도 데모: scenario/membership-api-revamp)
 """
 
 from app.models.user import UserGrade

@@ -1,7 +1,7 @@
 """주문 API 스키마 (응답 계약).
 
 `total` 등 필드명을 바꾸면 프론트 types/order.ts, api/client.ts, useOrders 가 영향받는다.
-(변경 영향도 데모: scenario/api-spec-change)
+(변경 영향도 데모: scenario/membership-api-revamp)
 """
 
 from pydantic import BaseModel, ConfigDict, Field

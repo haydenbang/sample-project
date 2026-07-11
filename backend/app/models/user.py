@@ -2,7 +2,7 @@
 
 DB 스키마 정의서(docs/db-schema.md §2.1)와 1:1로 매핑된다.
 컬럼을 추가/변경하면 schemas/user.py, routers/users.py, 프론트 types/user.ts 가 함께 영향받는다.
-(변경 영향도 데모: scenario/db-schema-change)
+(변경 영향도 데모: scenario/membership-api-revamp)
 """
 
 import enum

@@ -2,7 +2,7 @@
 
 모든 배포 환경 변수는 이 모듈을 통해 주입된다.
 새 환경 변수를 추가하면 Dockerfile / docker-compose.yml / CI / .env.example 에도
-반영되어야 한다. (변경 영향도 데모: scenario/env-var-change)
+반영되어야 한다. (변경 영향도 데모: scenario/devops-port-standardize)
 """
 
 from functools import lru_cache

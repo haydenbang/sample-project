@@ -71,4 +71,4 @@
 3. `StatusBadge.css` — `.status-badge--{tone}` 클래스 ← 프론트엔드
 4. `__tests__/StatusBadge.test.tsx` — 톤 렌더 검증 ← QA
 
-(변경 영향도 데모: scenario/design-badge-variant)
+(변경 영향도 데모: scenario/plan-design-change)

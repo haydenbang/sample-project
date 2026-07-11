@@ -1,12 +1,12 @@
 // 공통 상태 배지 컴포넌트.
 // Products/Orders/Users 페이지가 모두 이 컴포넌트를 사용한다.
-// props 를 바꾸면 모든 사용처가 영향받는다. (scenario/shared-component-change)
+// props 를 바꾸면 모든 사용처가 영향받는다.
 
 import "./StatusBadge.css";
 
 // 배지 톤 팔레트 — docs/design-guide.md §2 와 1:1.
 // 톤을 추가/삭제하면 StatusBadge.css 의 .status-badge--{tone} 클래스와
-// 디자인 가이드가 함께 바뀌어야 한다. (scenario/design-badge-variant)
+// 디자인 가이드가 함께 바뀌어야 한다. (scenario/plan-design-change)
 export type BadgeTone = "neutral" | "info" | "success" | "warning" | "danger";
 
 export interface StatusBadgeProps {

@@ -77,7 +77,7 @@ OrdersPage → useOrders() → api.getOrders()
 | 스크립트 | `scripts/deploy.sh` | 이미지 태깅·helm upgrade |
 
 > 포트/환경변수 규약이 바뀌면 위 5개 구성이 함께 영향을 받는다.
-> (변경 영향도 데모: scenario/devops-port-standardize · scenario/env-var-change)
+> (변경 영향도 데모: scenario/devops-port-standardize)
 
 ## 6. 설계 결정 기록 (요약)
 

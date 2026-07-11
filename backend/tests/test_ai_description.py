@@ -1,7 +1,7 @@
 """AI 상품 설명 생성 단위 테스트.
 
 Anthropic SDK 를 업그레이드하면 services/ai_description.py 와 함께
-이 테스트도 갱신 대상이 된다. (변경 영향도 데모: scenario/llm-sdk-upgrade)
+이 테스트도 갱신 대상이 된다. (변경 영향도 데모: scenario/dependency-upgrade)
 """
 
 from app.services import ai_description

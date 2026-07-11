@@ -1,6 +1,6 @@
 // 주문 타입. 백엔드 schemas/order.py 와 동기화.
 // 응답 필드명이 바뀌면 api/client.ts, useOrders, OrdersPage 가 영향받는다.
-// (scenario/api-spec-change)
+// (scenario/membership-api-revamp)
 
 export type OrderStatus =
   | "PENDING"

@@ -7,5 +7,5 @@ email-validator>=2.2
 pyjwt>=2.10
 # LLM — AI 상품 설명 생성 (services/ai_description.py)
 # 0.3.x 는 Text Completions API 세대. 메이저 업그레이드 시 Messages API 전환 필요.
-# (변경 영향도 데모: scenario/llm-sdk-upgrade)
+# (변경 영향도 데모: scenario/dependency-upgrade)
 anthropic==0.3.11

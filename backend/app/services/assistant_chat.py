@@ -3,7 +3,7 @@
 Anthropic Python SDK(0.3.x)의 **Text Completions API** 를 사용한다 — 멀티턴 대화를
 HUMAN_PROMPT/AI_PROMPT 이어붙이기로 구성하는 legacy 방식이라, SDK 메이저 버전을
 올리면 Messages API(messages 배열) 전환이 필요해 ai_description.py 와 함께
-이 파일과 테스트가 영향받는다. (변경 영향도 데모: scenario/llm-sdk-upgrade)
+이 파일과 테스트가 영향받는다. (변경 영향도 데모: scenario/dependency-upgrade)
 
 ANTHROPIC_API_KEY 가 없으면(로컬 개발/CI) 오프라인 규칙 응답으로 대체한다.
 """

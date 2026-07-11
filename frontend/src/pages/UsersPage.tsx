@@ -1,6 +1,6 @@
 // 회원 목록 페이지.
 // 공통 컴포넌트와 useUsers 훅을 사용한다.
-// 회원 필드(grade 등)에 의존한다. (scenario/db-schema-change)
+// 회원 필드(grade 등)에 의존한다. (scenario/membership-api-revamp)
 
 import { DataTable, type Column } from "../components/common/DataTable";
 import { PageHeader } from "../components/common/PageHeader";
