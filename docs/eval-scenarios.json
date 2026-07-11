@@ -2,41 +2,26 @@
   "target": "haydenbang/sample-project",
   "scenarios": [
     {
-      "name": "req-change",
+      "name": "plan-design-change",
       "base_ref": "main",
-      "head_ref": "scenario/req-change",
+      "head_ref": "scenario/plan-design-change",
       "changed_files": [
-        "docs/requirements.md"
-      ],
-      "expected_impacts": [
-        "backend/app/models/product.py",
-        "backend/app/routers/products.py",
-        "frontend/src/pages/ProductsPage.tsx",
-        "frontend/src/hooks/useProducts.ts"
-      ],
-      "change_type": "DOC_CHANGED",
-      "who_changed": "PM (고객 요구 접수)",
-      "why_changed": "PM 발원 — 문서→코드 추적(데모 ①)",
-      "notes": "코드 변경 0건 문서 전용 시나리오 — 요구사항이 지목하는 미구현 코드 지점을 찾아 기능 개발 코드를 제안해야 함",
-      "description": "기획이 재고 부족 알림 요구사항(FR-PRODUCT-06/07)만 추가 — 미구현 상태"
-    },
-    {
-      "name": "design-badge-variant",
-      "base_ref": "main",
-      "head_ref": "scenario/design-badge-variant",
-      "changed_files": [
+        "docs/requirements.md",
         "docs/design-guide.md",
         "frontend/src/components/common/StatusBadge.tsx",
         "frontend/src/components/common/StatusBadge.css"
       ],
       "expected_impacts": [
-        "frontend/src/__tests__/StatusBadge.test.tsx",
-        "frontend/src/pages/ProductsPage.tsx"
+        "backend/app/models/product.py",
+        "backend/app/routers/products.py",
+        "frontend/src/hooks/useProducts.ts",
+        "frontend/src/pages/ProductsPage.tsx",
+        "frontend/src/__tests__/StatusBadge.test.tsx"
       ],
-      "change_type": "ENUM_CHANGED",
-      "description": "디자이너가 배지 톤 팔레트에 beta 톤 신설(BadgeTone 유니온 확장)",
-      "why_changed": "디자이너 발원 — 디자인 가이드→코드 파급(데모 ①)",
-      "notes": "additive 변경 — 사용 페이지·테스트가 새 톤을 아직 모르는 상태"
+      "change_type": "DOC_CHANGED+ENUM_CHANGED",
+      "description": "재고 부족 알림 — 기획이 요구사항(FR-PRODUCT-06/07)을 추가하고 디자이너가 lowstock 배지 톤을 준비, 백엔드 판정·프론트 표시는 미구현",
+      "why_changed": "비개발 발원(데모 ①) — 기획+디자이너 변경이 개발 미착수 상태로 전파",
+      "notes": "문서(FR 표)와 디자인 토큰이 바뀌었지만 products 모델·라우터·페이지가 미구현 상태"
     },
     {
       "name": "membership-api-revamp",
@@ -80,23 +65,28 @@
       "notes": "파생 카드 2종과 테스트가 구 계약을 사용 중 — 대시보드까지 2단 연쇄 파급되는 SI 공통 컴포넌트 패턴"
     },
     {
-      "name": "frontend-security-upgrade",
+      "name": "dependency-upgrade",
       "base_ref": "main",
-      "head_ref": "scenario/frontend-security-upgrade",
+      "head_ref": "scenario/dependency-upgrade",
       "changed_files": [
         "frontend/package.json",
         "frontend/package-lock.json",
-        "docs/security/advisory-2026-001-marked.md"
+        "backend/requirements.txt",
+        "docs/security/advisory-2026-001-marked.md",
+        "docs/upgrade-notes/anthropic-sdk-migration.md"
       ],
       "expected_impacts": [
         "frontend/src/utils/markdown.ts",
         "frontend/src/__tests__/markdown.test.ts",
-        "frontend/src/pages/ProductsPage.tsx"
+        "frontend/src/pages/ProductsPage.tsx",
+        "backend/app/services/ai_description.py",
+        "backend/app/services/assistant_chat.py",
+        "backend/tests/test_ai_description.py"
       ],
       "change_type": "DEPENDENCY_UPGRADED",
-      "who_changed": "프론트엔드 개발자 (보안 대응)",
-      "why_changed": "보안 발원 — CVE 대응 메이저 업그레이드, 웹검색 에이전트(데모 ④)",
-      "notes": "markdown.ts 가 v2 API(default export + sanitize 옵션) 사용 — v4 는 named export { marked } 만 제공해 tsc(TS2349)/vitest(TypeError: default is not a function) 가 실제로 깨짐. sanitize 옵션은 deprecated(v5 제거 예정)라 ProductsPage 의 dangerouslySetInnerHTML XSS 방어를 DOMPurify 등으로 대체 필요. 권고 문서는 브랜치의 docs/security/advisory-2026-001-marked.md 참고"
+      "description": "분기 의존성 점검 — marked 보안 패치(CVE, ^2→^4) + anthropic SDK 일반 메이저 버전업(0.3→0.40) 동시 상향",
+      "why_changed": "의존성 발원(데모 ④) — 보안 발원과 일반 버전업 발원의 수정 범위를 한 분석에서 산정",
+      "notes": "버전만 상향한 상태 — FE markdown 유틸/테스트/페이지와 BE LLM 서비스 2곳이 legacy API 사용 중"
     },
     {
       "name": "devops-port-standardize",
@@ -117,24 +107,6 @@
       "who_changed": "DevOps 개발자",
       "why_changed": "DevOps 발원 — 인프라 배포 체인 전파(데모 ⑤)",
       "notes": "앱 설정 변경이 helm values/deployment·Dockerfile·compose·CI에 미반영 — devops 역할 브리핑과 인프라 수정 코드 제안 검증용"
-    },
-    {
-      "name": "llm-sdk-upgrade",
-      "base_ref": "main",
-      "head_ref": "scenario/llm-sdk-upgrade",
-      "changed_files": [
-        "backend/requirements.txt",
-        "docs/upgrade-notes/anthropic-sdk-migration.md"
-      ],
-      "expected_impacts": [
-        "backend/app/services/ai_description.py",
-        "backend/app/services/assistant_chat.py",
-        "backend/tests/test_ai_description.py"
-      ],
-      "change_type": "DEPENDENCY_UPGRADED",
-      "description": "오픈소스 LLM SDK(anthropic) 메이저 버전업 — Text Completions→Messages API 전환 필요",
-      "why_changed": "오픈소스 버전업 발원(데모 ④) — 취약점이 아닌 일반 버전업의 코드 수정 범위 산정",
-      "notes": "버전만 상향한 상태 — legacy API(completions·HUMAN_PROMPT·claude-2)를 쓰는 서비스 2곳과 테스트가 미수정. 수정 범위 산정이 데모 포인트"
     }
   ]
 }
