@@ -5,7 +5,7 @@ pydantic>=2.11
 pydantic-settings>=2.7
 email-validator>=2.2
 pyjwt>=2.10
-# LLM — AI 상품 설명 생성 (services/ai_description.py)
-# 0.3.x 는 Text Completions API 세대. 메이저 업그레이드 시 Messages API 전환 필요.
-# (변경 영향도 데모: scenario/dependency-upgrade)
-anthropic==0.3.11
+# LLM — AI 상품 설명 생성(ai_description.py) · 운영 도우미 챗(assistant_chat.py)
+# 0.40.x 는 Messages API 세대 — Text Completions(HUMAN_PROMPT/claude-2) 사용 코드는
+# 마이그레이션 필요. docs/upgrade-notes/anthropic-sdk-migration.md 참고.
+anthropic==0.40.0
