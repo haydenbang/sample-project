@@ -10,8 +10,10 @@ import "./CardItem.css";
 export interface CardItemProps {
   /** 카드 제목 */
   title: string;
-  /** 제목 아래 보조 설명 */
-  subtitle?: string;
+  /** 카드 밀도 — 목록 밀집 표시(compact) 도입으로 필수화 */
+  size: "compact" | "regular";
+  /** 제목 아래 보조 설명 (구 subtitle — 명칭 정리) */
+  description?: string;
   /** 우상단 배지 영역 (StatusBadge 등) */
   badge?: ReactNode;
   /** 하단 푸터 영역 (메타 정보·액션) */
@@ -20,13 +22,13 @@ export interface CardItemProps {
   children?: ReactNode;
 }
 
-export function CardItem({ title, subtitle, badge, footer, children }: CardItemProps) {
+export function CardItem({ title, size, description, badge, footer, children }: CardItemProps) {
   return (
-    <article className="card-item" data-testid="card-item">
+    <article className={`card-item card-item--${size}`} data-testid="card-item">
       <div className="card-item__head">
         <div>
           <h3 className="card-item__title">{title}</h3>
-          {subtitle && <p className="card-item__subtitle">{subtitle}</p>}
+          {description && <p className="card-item__subtitle">{description}</p>}
         </div>
         {badge && <div className="card-item__badge">{badge}</div>}
       </div>
