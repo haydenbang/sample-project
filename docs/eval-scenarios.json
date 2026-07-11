@@ -2,94 +2,6 @@
   "target": "haydenbang/sample-project",
   "scenarios": [
     {
-      "name": "stats-endpoint-add",
-      "base_ref": "main",
-      "head_ref": "scenario/stats-endpoint-add",
-      "changed_files": [
-        "backend/app/schemas/product.py"
-      ],
-      "expected_impacts": [
-        "backend/app/routers/products.py",
-        "frontend/src/types/product.ts"
-      ],
-      "change_type": "FIELD_ADDED",
-      "description": "상품 통계용 sales_count 필드 추가",
-      "why_changed": "FR-STATS-01 상품 통계 화면"
-    },
-    {
-      "name": "membership-tier",
-      "base_ref": "main",
-      "head_ref": "scenario/membership-tier",
-      "changed_files": [
-        "backend/app/models/user.py",
-        "backend/tests/test_discount.py",
-        "docs/requirements.md"
-      ],
-      "expected_impacts": [
-        "backend/app/services/discount.py",
-        "frontend/src/types/user.ts"
-      ],
-      "change_type": "ENUM_CHANGED",
-      "description": "UserGrade에 PLATINUM 등급 추가(15% 할인)",
-      "why_changed": "요구사항 §3, FR-USER-03",
-      "notes": "discount.py의 GRADE_DISCOUNT_RATE에 PLATINUM 항목이 없어 테스트가 실패하는 상태"
-    },
-    {
-      "name": "api-spec-change",
-      "base_ref": "main",
-      "head_ref": "scenario/api-spec-change",
-      "changed_files": [
-        "backend/app/schemas/order.py",
-        "docs/api-spec.md"
-      ],
-      "expected_impacts": [
-        "frontend/src/types/order.ts",
-        "frontend/src/pages/OrdersPage.tsx",
-        "frontend/src/validation/order.schema.ts"
-      ],
-      "change_type": "FIELD_RENAMED",
-      "description": "주문 응답 필드 total -> final_amount 로 변경(별칭 매핑으로 모델 속성명은 유지)",
-      "why_changed": "API 스펙 명확화",
-      "notes": "zod 응답 스키마(order.schema.ts)의 total 필드도 함께 갱신 대상"
-    },
-    {
-      "name": "discount-policy-change",
-      "base_ref": "main",
-      "head_ref": "scenario/discount-policy-change",
-      "changed_files": [
-        "backend/app/services/discount.py",
-        "docs/requirements.md"
-      ],
-      "expected_impacts": [
-        "backend/app/services/order_service.py",
-        "backend/tests/test_discount.py"
-      ],
-      "change_type": "SIGNATURE_CHANGED",
-      "description": "calculate_discount 시그니처 변경(coupon_code 키워드 전용) + VIP 할인율 10%->15% 상향",
-      "why_changed": "정책 변경 + 호출 안전성 강화",
-      "notes": "order_service.py는 기존 positional 호출이라 실제로 깨짐(강한 신호)"
-    },
-    {
-      "name": "domain-mapping-brand",
-      "base_ref": "main",
-      "head_ref": "scenario/domain-mapping-brand",
-      "changed_files": [
-        "backend/app/models/__init__.py",
-        "backend/app/models/brand.py",
-        "backend/app/models/product.py",
-        "backend/tests/test_products.py"
-      ],
-      "expected_impacts": [
-        "backend/app/schemas/product.py",
-        "backend/app/routers/products.py",
-        "backend/app/seed.py",
-        "frontend/src/types/product.ts"
-      ],
-      "change_type": "FIELD_ADDED",
-      "description": "신규 brands 도메인 추가 및 product.brand_id FK 매핑",
-      "why_changed": "설계자가 상품에 브랜드 도메인 도입"
-    },
-    {
       "name": "req-change",
       "base_ref": "main",
       "head_ref": "scenario/req-change",
@@ -104,26 +16,87 @@
       ],
       "change_type": "DOC_CHANGED",
       "who_changed": "PM (고객 요구 접수)",
-      "why_changed": "고객이 재고 부족(임계치 이하) 알림 요구사항(FR-PRODUCT-06/07)을 추가",
-      "notes": "코드 변경 0건 문서 전용 시나리오 — 요구사항이 지목하는 미구현 코드 지점을 찾아 기능 개발 코드를 제안해야 함"
+      "why_changed": "PM 발원 — 문서→코드 추적(데모 ①)",
+      "notes": "코드 변경 0건 문서 전용 시나리오 — 요구사항이 지목하는 미구현 코드 지점을 찾아 기능 개발 코드를 제안해야 함",
+      "description": "기획이 재고 부족 알림 요구사항(FR-PRODUCT-06/07)만 추가 — 미구현 상태"
     },
     {
-      "name": "shared-component-change",
+      "name": "design-badge-variant",
       "base_ref": "main",
-      "head_ref": "scenario/shared-component-change",
+      "head_ref": "scenario/design-badge-variant",
       "changed_files": [
-        "frontend/src/components/common/StatusBadge.tsx"
+        "docs/design-guide.md",
+        "frontend/src/components/common/StatusBadge.tsx",
+        "frontend/src/components/common/StatusBadge.css"
       ],
       "expected_impacts": [
-        "frontend/src/pages/ProductsPage.tsx",
+        "frontend/src/__tests__/StatusBadge.test.tsx",
+        "frontend/src/pages/ProductsPage.tsx"
+      ],
+      "change_type": "ENUM_CHANGED",
+      "description": "디자이너가 배지 톤 팔레트에 beta 톤 신설(BadgeTone 유니온 확장)",
+      "why_changed": "디자이너 발원 — 디자인 가이드→코드 파급(데모 ①)",
+      "notes": "additive 변경 — 사용 페이지·테스트가 새 톤을 아직 모르는 상태"
+    },
+    {
+      "name": "membership-api-revamp",
+      "base_ref": "main",
+      "head_ref": "scenario/membership-api-revamp",
+      "changed_files": [
+        "backend/app/models/user.py",
+        "backend/tests/test_discount.py",
+        "backend/app/schemas/order.py",
+        "docs/requirements.md",
+        "docs/api-spec.md"
+      ],
+      "expected_impacts": [
+        "backend/app/services/discount.py",
+        "frontend/src/types/user.ts",
+        "frontend/src/types/order.ts",
         "frontend/src/pages/OrdersPage.tsx",
-        "frontend/src/pages/UsersPage.tsx",
-        "frontend/src/__tests__/StatusBadge.test.tsx"
+        "frontend/src/validation/order.schema.ts"
+      ],
+      "change_type": "ENUM_CHANGED+STRUCTURE_CHANGED",
+      "description": "멤버십 개편 — PLATINUM 등급 신설(15% 할인) + 주문 응답 스펙 정리(total→final_amount)",
+      "why_changed": "BE 발원 메인 데모(②) — 모델 enum 변경과 API 응답 스펙 변경이 한 번에 전파",
+      "notes": "discount.py 미반영으로 테스트 실패 상태 + 프론트 order 타입/zod/페이지가 구 필드(total) 사용 중"
+    },
+    {
+      "name": "common-card-refactor",
+      "base_ref": "main",
+      "head_ref": "scenario/common-card-refactor",
+      "changed_files": [
+        "frontend/src/components/common/CardItem.tsx",
+        "frontend/src/components/common/CardItem.css"
+      ],
+      "expected_impacts": [
+        "frontend/src/components/cards/ProductCard.tsx",
+        "frontend/src/components/cards/UserCard.tsx",
+        "frontend/src/__tests__/CardItem.test.tsx"
       ],
       "change_type": "STRUCTURE_CHANGED",
-      "who_changed": "공통 모듈 개발자 (frontend)",
-      "why_changed": "StatusBadge props 계약 변경(status→value, kind 필수) — 디자인 시스템 정리",
-      "notes": "공통 컴포넌트 1개 수정 → 사용처 전 페이지·테스트 동시 영향. ts_diff(TSX 경량 파서) 감지 검증됨"
+      "description": "기반 공통 컴포넌트 CardItem props 계약 개편(subtitle→description, 필수 size 추가)",
+      "why_changed": "공통 개발자 발원 — 기반→파생→페이지 다단 전파(데모 ③)",
+      "notes": "파생 카드 2종과 테스트가 구 계약을 사용 중 — 대시보드까지 2단 연쇄 파급되는 SI 공통 컴포넌트 패턴"
+    },
+    {
+      "name": "frontend-security-upgrade",
+      "base_ref": "main",
+      "head_ref": "scenario/frontend-security-upgrade",
+      "changed_files": [
+        "frontend/package.json",
+        "frontend/package-lock.json",
+        "docs/security/advisory-2026-001-marked.md"
+      ],
+      "expected_impacts": [
+        "frontend/src/utils/markdown.ts",
+        "frontend/src/__tests__/markdown.test.ts",
+        "frontend/src/pages/ProductsPage.tsx"
+      ],
+      "change_type": "DEPENDENCY_UPGRADED",
+      "who_changed": "프론트엔드 개발자 (보안 대응)",
+      "why_changed": "보안 발원 — CVE 대응 메이저 업그레이드, 웹검색 에이전트(데모 ④)",
+      "notes": "markdown.ts 가 v2 API(default export + sanitize 옵션) 사용 — v4 는 named export { marked } 만 제공해 tsc(TS2349)/vitest(TypeError: default is not a function) 가 실제로 깨짐. sanitize 옵션은 deprecated(v5 제거 예정)라 ProductsPage 의 dangerouslySetInnerHTML XSS 방어를 DOMPurify 등으로 대체 필요. 권고 문서는 브랜치의 docs/security/advisory-2026-001-marked.md 참고"
     },
     {
       "name": "devops-port-standardize",
@@ -142,80 +115,8 @@
       ],
       "change_type": "FIELD_ADDED",
       "who_changed": "DevOps 개발자",
-      "why_changed": "컨테이너 플랫폼 표준화 — 서버 포트 8080·헬스체크 /healthz 규격을 앱 설정(server_port, health_check_path)으로 도입",
+      "why_changed": "DevOps 발원 — 인프라 배포 체인 전파(데모 ⑤)",
       "notes": "앱 설정 변경이 helm values/deployment·Dockerfile·compose·CI에 미반영 — devops 역할 브리핑과 인프라 수정 코드 제안 검증용"
-    },
-    {
-      "name": "llm-sdk-upgrade",
-      "base_ref": "main",
-      "head_ref": "scenario/llm-sdk-upgrade",
-      "changed_files": [
-        "backend/requirements.txt",
-        "docs/upgrade-notes/anthropic-sdk-migration.md"
-      ],
-      "expected_impacts": [
-        "backend/app/services/ai_description.py",
-        "backend/tests/test_ai_description.py"
-      ],
-      "change_type": "DEPENDENCY_UPGRADED",
-      "who_changed": "백엔드 개발자 (플랫폼)",
-      "why_changed": "anthropic SDK 0.3.x EOL + claude-2 모델 retire — 운영 유지 위해 0.9x 상향 필수 (Text Completions API -> Messages API 전환 수반)",
-      "notes": "diff 는 requirements.txt 한 줄이지만 ai_description.py 가 client.completions.create / HUMAN_PROMPT / max_tokens_to_sample / claude-2 를 사용해 신 SDK 에서 즉시 깨짐. 기대 수정: client.messages.create(model=claude-opus-4-8, max_tokens=..., messages=[...]) + response.content[0].text. 마이그레이션 가이드는 브랜치의 docs/upgrade-notes/anthropic-sdk-migration.md 참고"
-    },
-    {
-      "name": "frontend-security-upgrade",
-      "base_ref": "main",
-      "head_ref": "scenario/frontend-security-upgrade",
-      "changed_files": [
-        "frontend/package.json",
-        "frontend/package-lock.json",
-        "docs/security/advisory-2026-001-marked.md"
-      ],
-      "expected_impacts": [
-        "frontend/src/utils/markdown.ts",
-        "frontend/src/__tests__/markdown.test.ts",
-        "frontend/src/pages/ProductsPage.tsx"
-      ],
-      "change_type": "DEPENDENCY_UPGRADED",
-      "who_changed": "프론트엔드 개발자 (보안 대응)",
-      "why_changed": "marked < 4.0.10 ReDoS 취약점(CVE-2022-21680 / CVE-2022-21681) 공지 — ^2.1.3 -> ^4.3.0 보안 상향 필수",
-      "notes": "markdown.ts 가 v2 API(default export + sanitize 옵션) 사용 — v4 는 named export { marked } 만 제공해 tsc(TS2349)/vitest(TypeError: default is not a function) 가 실제로 깨짐. sanitize 옵션은 deprecated(v5 제거 예정)라 ProductsPage 의 dangerouslySetInnerHTML XSS 방어를 DOMPurify 등으로 대체 필요. 권고 문서는 브랜치의 docs/security/advisory-2026-001-marked.md 참고"
-    },
-    {
-      "name": "design-badge-variant",
-      "base_ref": "main",
-      "head_ref": "scenario/design-badge-variant",
-      "changed_files": [
-        "docs/design-guide.md",
-        "frontend/src/components/common/StatusBadge.tsx",
-        "frontend/src/components/common/StatusBadge.css"
-      ],
-      "expected_impacts": [
-        "frontend/src/__tests__/StatusBadge.test.tsx",
-        "frontend/src/pages/ProductsPage.tsx"
-      ],
-      "change_type": "ENUM_CHANGED",
-      "description": "디자이너가 배지 톤 팔레트에 beta 톤 신설(BadgeTone 유니온 확장)",
-      "why_changed": "디자인 가이드 §2/§3 — 베타 상품 표기 요구",
-      "notes": "additive 변경 — 사용 페이지·테스트가 새 톤을 아직 모르는 상태"
-    },
-    {
-      "name": "common-card-refactor",
-      "base_ref": "main",
-      "head_ref": "scenario/common-card-refactor",
-      "changed_files": [
-        "frontend/src/components/common/CardItem.tsx",
-        "frontend/src/components/common/CardItem.css"
-      ],
-      "expected_impacts": [
-        "frontend/src/components/cards/ProductCard.tsx",
-        "frontend/src/components/cards/UserCard.tsx",
-        "frontend/src/__tests__/CardItem.test.tsx"
-      ],
-      "change_type": "STRUCTURE_CHANGED",
-      "description": "기반 공통 컴포넌트 CardItem props 계약 개편(subtitle→description, 필수 size 추가)",
-      "why_changed": "카드 밀도 옵션 도입 — 디자인 시스템 정비",
-      "notes": "파생 카드 2종과 테스트가 구 계약을 사용 중 — 대시보드까지 2단 연쇄 파급되는 SI 공통 컴포넌트 패턴"
     }
   ]
 }

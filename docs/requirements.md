@@ -117,21 +117,15 @@ ShopAdmin은 쇼핑몰 운영자가 **상품 / 주문 / 회원**을 관리하는
 
 ## 5. 변경 영향도 데모 시나리오 매핑
 
-본 프로젝트는 아래 변경 시나리오별 브랜치를 제공한다. 각 시나리오는 의도적으로 "영향 받는 다른 파일이 미반영된" 상태를 포함한다.
+본 프로젝트는 데모 주제별 변경 시나리오 브랜치 6종을 제공한다. 각 시나리오는 의도적으로 "영향 받는 다른 파일이 미반영된" 상태를 포함한다.
 
-| 시나리오 브랜치 | 변경 트리거 | 영향 받는 영역 |
-|-----------------|-------------|----------------|
-| `scenario/stats-endpoint-add` | 응답 스키마 필드 추가 | router, frontend type |
-| `scenario/membership-tier` | 회원 등급 Enum 추가 | 할인 서비스, frontend type |
-| `scenario/api-spec-change` | FastAPI API 스펙 변경 | frontend type·페이지·zod 스키마 |
-| `scenario/discount-policy-change` | 백엔드 공통 서비스(할인) 변경 | order_service, 테스트 |
-| `scenario/domain-mapping-brand` | 신규 도메인(brand) 추가 | schema, router, seed, frontend type |
-| `scenario/req-change` | 요구사항서만 변경/추가 | 미구현 코드(요구사항↔구현 추적) |
-| `scenario/shared-component-change` | 프론트 공통 컴포넌트 수정 | 해당 컴포넌트를 쓰는 전 페이지·테스트 |
-| `scenario/devops-port-standardize` | 앱 서버 포트/헬스체크 설정 도입 | helm, Dockerfile, compose, CI |
-| `scenario/llm-sdk-upgrade` | LLM SDK(anthropic) 메이저 버전 상향 | ai_description 서비스, 테스트 (Messages API 전환) |
-| `scenario/frontend-security-upgrade` | 프론트 라이브러리(marked) 보안 패치 상향 | markdown 유틸, 테스트, ProductsPage |
-| `scenario/design-badge-variant` | 디자인 가이드 배지 톤(beta) 신설 | StatusBadge(BadgeTone)·CSS·테스트·사용 페이지 |
-| `scenario/common-card-refactor` | 기반 공통 컴포넌트(CardItem) props 계약 개편 | 파생 카드(ProductCard·UserCard)→대시보드 연쇄, 테스트 |
+| 데모 | 시나리오 브랜치 | 발원 역할 | 변경 트리거 | 영향 받는 영역 |
+|------|-----------------|-----------|-------------|----------------|
+| ① | `scenario/req-change` | PM/기획 | 요구사항서만 변경/추가 | 미구현 코드(요구사항↔구현 추적) |
+| ① | `scenario/design-badge-variant` | 디자이너 | 디자인 가이드 배지 톤(beta) 신설 | StatusBadge(BadgeTone)·CSS·테스트·사용 페이지 |
+| ② | `scenario/membership-api-revamp` | 백엔드 | 멤버십 개편 — 등급 Enum 추가 + 주문 응답 스펙 변경(total→final_amount) | 할인 서비스·테스트, 프론트 user/order 타입·zod·페이지, API/DB 문서 |
+| ③ | `scenario/common-card-refactor` | 공통 개발자 | 기반 공통 컴포넌트(CardItem) props 계약 개편 | 파생 카드(ProductCard·UserCard)→대시보드 연쇄, 테스트 |
+| ④ | `scenario/frontend-security-upgrade` | 보안/프론트 | 라이브러리(marked) 보안 패치 메이저 상향 | markdown 유틸, 테스트, ProductsPage |
+| ⑤ | `scenario/devops-port-standardize` | DevOps | 앱 서버 포트/헬스체크 설정 도입 | helm, Dockerfile, compose, CI |
 
 각 시나리오의 변경/전파 정답 라벨은 [docs/eval-scenarios.json](eval-scenarios.json) 참고.
