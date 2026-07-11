@@ -39,3 +39,27 @@ cd frontend && npm install && npm run dev
 ```
 
 기본 계정: `admin@shopadmin.io / admin1234` (ADMIN) · 테스트: `pytest` / `npm run test`
+
+
+## Team Conventions & Reference Guidelines
+
+Apply the conventions below ONLY where relevant to this change. Do not invent rules beyond these excerpts; ignore unrelated ones.
+
+[1] team-code-rules › 2. 타입 힌트 (필수)
+- 모든 함수 시그니처(인자·반환값)에 타입 힌트를 반드시 명시한다. Any 사용을 금지한다.
+- 선택 값은 Optional[X] 대신 X | None 표기를 사용한다.
+
+[2] team-code-rules › 3. 레이어드 아키텍처 (중요)
+- 의존 방향은 router → service → model/schema 단방향만 허용한다. 역방향 import를 금지한다.
+- 라우터(controller)에는 HTTP 계약(경로·상태코드·권한·스키마 바인딩)만 두고, 비즈니스 로직은 반드시 service 레이어에 구현한다.
+- service는 DB 세션을 인자로 받는다(전역 세션·라우터에서 직접 쿼리 금지).
+- ORM 모델을 API 응답으로 직접 반환하지 않는다 — 반드시 Pydantic 스키마를 경유한다.
+
+[3] team-code-rules › 7. enum 분기 처리 (중요)
+- enum 값별 분기는 if/elif 체인 대신 dict 매핑 상수 를 사용한다.
+- 미정의 enum 값의 조용한 폴백을 금지한다. dict.get(key, 기본값) 형태로 미정의 등급을 0이나 기본값으로 흘려보내면, 새 enum 값이 추가될 때 매핑 누락이 소리 없이 잘못된 결과를 만든다.
+- 매핑에 없는 enum 값은 ValueError(f"지원하지 않는 등급: {값}") 형식의 한국어 메시지로 즉시 실패시킨다.
+python int:
+ if grade not in GRADE_DISCOUNT_RATE:
+ raise ValueError(f"지원하지 않는 등급: {grade}")
+ return int(subtotal * GRADE_DISCOUNT_RATE[grade])]]>
