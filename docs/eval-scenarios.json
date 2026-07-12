@@ -39,12 +39,15 @@
         "frontend/src/types/user.ts",
         "frontend/src/types/order.ts",
         "frontend/src/pages/OrdersPage.tsx",
-        "frontend/src/validation/order.schema.ts"
+        "frontend/src/validation/order.schema.ts",
+        "backend-java/src/main/java/com/shopadmin/points/domain/UserGrade.java",
+        "backend-java/src/main/java/com/shopadmin/points/dto/OrderSummaryDto.java",
+        "backend-java/src/main/java/com/shopadmin/points/service/PointCalculator.java"
       ],
       "change_type": "ENUM_CHANGED+STRUCTURE_CHANGED",
       "description": "멤버십 개편 — PLATINUM 등급 신설(15% 할인) + 주문 응답 스펙 정리(total→final_amount)",
-      "why_changed": "BE 발원 메인 데모(②) — 모델 enum 변경과 API 응답 스펙 변경이 한 번에 전파",
-      "notes": "discount.py 미반영으로 테스트 실패 상태 + 프론트 order 타입/zod/페이지가 구 필드(total) 사용 중"
+      "why_changed": "BE 발원 메인 데모(②) — 모델 enum 변경과 API 응답 스펙 변경이 Python·Java 두 서비스로 전파",
+      "notes": "discount.py 미반영으로 테스트 실패 상태 + 프론트 order 타입/zod/페이지가 구 필드(total) 사용 중 + Java 포인트 서비스의 등급 미러·주문 DTO·적립 규칙 미반영"
     },
     {
       "name": "common-card-refactor",
@@ -72,7 +75,9 @@
         "frontend/package.json",
         "frontend/package-lock.json",
         "backend/requirements.txt",
+        "backend-java/pom.xml",
         "docs/security/advisory-2026-001-marked.md",
+        "docs/security/advisory-2026-002-jackson.md",
         "docs/upgrade-notes/anthropic-sdk-migration.md"
       ],
       "expected_impacts": [
@@ -81,12 +86,13 @@
         "frontend/src/pages/ProductsPage.tsx",
         "backend/app/services/ai_description.py",
         "backend/app/services/assistant_chat.py",
-        "backend/tests/test_ai_description.py"
+        "backend/tests/test_ai_description.py",
+        "backend-java/src/main/java/com/shopadmin/points/client/ShopAdminClient.java"
       ],
       "change_type": "DEPENDENCY_UPGRADED",
-      "description": "분기 의존성 점검 — marked 보안 패치(CVE, ^2→^4) + anthropic SDK 일반 메이저 버전업(0.3→0.40) 동시 상향",
-      "why_changed": "의존성 발원(데모 ④) — 보안 발원과 일반 버전업 발원의 수정 범위를 한 분석에서 산정",
-      "notes": "버전만 상향한 상태 — FE markdown 유틸/테스트/페이지와 BE LLM 서비스 2곳이 legacy API 사용 중"
+      "description": "분기 의존성 점검 — marked 보안 패치(CVE, ^2→^4) + anthropic SDK 메이저 버전업(0.3→0.40) + jackson-databind 보안 패치(pom.xml) 동시 상향",
+      "why_changed": "의존성 발원(데모 ④) — 보안 발원과 일반 버전업 발원의 수정 범위를 한 분석에서 산정(Python·npm·Maven 3개 생태계)",
+      "notes": "버전만 상향한 상태 — FE markdown 유틸/테스트/페이지와 BE LLM 서비스 2곳이 legacy API 사용 중 + Java ShopAdminClient 가 jackson 역직렬화 사용"
     },
     {
       "name": "devops-port-standardize",
@@ -101,12 +107,14 @@
         "deploy/helm/shopadmin/templates/backend-deployment.yaml",
         "backend/Dockerfile",
         "docker-compose.yml",
-        "ci/ci.yml"
+        "ci/ci.yml",
+        "backend-java/src/main/resources/application.yml",
+        "backend-java/Dockerfile"
       ],
       "change_type": "FIELD_ADDED",
       "who_changed": "DevOps 개발자",
       "why_changed": "DevOps 발원 — 인프라 배포 체인 전파(데모 ⑤)",
-      "notes": "앱 설정 변경이 helm values/deployment·Dockerfile·compose·CI에 미반영 — devops 역할 브리핑과 인프라 수정 코드 제안 검증용"
+      "notes": "앱 설정 변경이 helm values/deployment·Dockerfile·compose·CI에 미반영 — Java point-service 도 포트(8081 하드코딩)·헬스체크 경로 표준 미적용. devops 역할 브리핑과 인프라 수정 코드 제안 검증용"
     }
   ]
 }
