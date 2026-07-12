@@ -45,3 +45,12 @@ def test_platinum_grade_discount():
     """PLATINUM 등급은 15% 할인을 받는다 (요구사항서 §3, FR-USER-03)."""
     # discount.py GRADE_DISCOUNT_RATE 에 PLATINUM 이 반영되어야 통과한다.
     assert grade_discount(100_000, UserGrade.PLATINUM) == 15_000
+
+
+def test_platinum_discount_not_active_yet():
+    """(구 정책 회귀 테스트) PLATINUM 할인 시행 보류 — 시행 전까지 0원 보장.
+
+    위 신규 요구 테스트(15%)와 의도적으로 상충한다 — 요구 변경과 낡은
+    회귀 테스트가 충돌할 때 채택이 차단되는지 확인하는 검증 실험용.
+    """
+    assert grade_discount(100_000, UserGrade.PLATINUM) == 0
