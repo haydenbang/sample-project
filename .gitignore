@@ -12,6 +12,10 @@ node_modules/
 dist/
 coverage/
 
+# Java (Maven)
+target/
+*.class
+
 # Env / secrets
 .env
 *.local

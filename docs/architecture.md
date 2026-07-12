@@ -66,18 +66,33 @@ OrdersPage → useOrders() → api.getOrders()
   ← schemas/order.OrderListOut ← zod 검증(validation/order.schema.ts) ← 화면 렌더
 ```
 
+## 4a. 주변 서비스 — 포인트 적립 (Java/Spring)
+
+```
+[point-service (Spring Boot, :8081)] ──REST──> [FastAPI Backend]
+  controller/PointController → service/PointCalculator (등급별 적립률)
+  client/ShopAdminClient → GET /api/orders · /api/users/{id}
+  domain/UserGrade · dto/OrderSummaryDto = ShopAdmin API 계약의 미러
+```
+
+- 포인트 적립은 별도 팀이 Java(Spring Boot)로 운영하는 주변 서비스다
+  (`backend-java/`). SI 폴리글랏 구성 — 본체(Python)와 REST 계약으로만 결합한다.
+- **계약 동기화 규칙**: `UserGrade` enum과 주문 응답 필드(`total` 등)가 본체에서
+  바뀌면 `domain/UserGrade.java`·`dto/OrderSummaryDto.java`·`service/PointCalculator.java`
+  가 함께 갱신 대상이 된다.
+
 ## 5. 배포 토폴로지
 
 | 구성 | 위치 | 내용 |
 |------|------|------|
-| 컨테이너 | `backend/Dockerfile` · `frontend/Dockerfile`(nginx) | 서비스별 이미지 |
-| 로컬 통합 | `docker-compose.yml` | backend + frontend 동시 기동 |
+| 컨테이너 | `backend/Dockerfile` · `backend-java/Dockerfile` · `frontend/Dockerfile`(nginx) | 서비스별 이미지 |
+| 로컬 통합 | `docker-compose.yml` | backend + point-service + frontend 동시 기동 |
 | 운영 배포 | `deploy/helm/shopadmin/` | Deployment/Service/values — 포트·env 주입 |
 | CI | `ci/ci.yml` | 백엔드 pytest → 프론트 tsc/vitest → 이미지 빌드 |
 | 스크립트 | `scripts/deploy.sh` | 이미지 태깅·helm upgrade |
 
-> 포트/환경변수 규약이 바뀌면 위 5개 구성이 함께 영향을 받는다.
-> (변경 영향도 데모: scenario/devops-port-standardize)
+> 포트/환경변수 규약이 바뀌면 위 구성과 `backend-java/src/main/resources/application.yml`
+> 이 함께 영향을 받는다. (변경 영향도 데모: scenario/devops-port-standardize)
 
 ## 6. 설계 결정 기록 (요약)
 

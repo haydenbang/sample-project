@@ -17,6 +17,18 @@ services:
     ports:
       - "8000:8000"
 
+  point-service:
+    build:
+      context: ./backend-java
+    image: shopadmin-point-service:latest
+    environment:
+      ENVIRONMENT: production
+      SHOPADMIN_API_URL: http://backend:8000
+    depends_on:
+      - backend
+    ports:
+      - "8081:8081"
+
   frontend:
     build:
       context: ./frontend

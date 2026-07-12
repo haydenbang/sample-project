@@ -1,0 +1,19 @@
+# 포인트 적립 서비스 런타임 설정.
+# 플랫폼 표준(포트/헬스체크 경로) 변경 시 이 파일과 backend-java/Dockerfile,
+# docker-compose.yml 이 함께 갱신 대상이 된다. (변경 영향도 데모: scenario/devops-port-standardize)
+server:
+  port: 8081   # TODO: 플랫폼 표준 SERVER_PORT 규격 확정 시 환경변수 주입으로 전환
+
+spring:
+  application:
+    name: point-service
+  profiles:
+    active: ${ENVIRONMENT:development}
+
+shopadmin:
+  # 주문/회원 조회에 사용하는 ShopAdmin 백엔드 API
+  api-base-url: ${SHOPADMIN_API_URL:http://localhost:8000}
+
+points:
+  # 적립 상한(1회 주문 기준) — 비즈니스 규칙은 PointCalculator 와 동기화
+  max-earn-per-order: 100000

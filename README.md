@@ -2,7 +2,9 @@
 
 **change-analyzer 데모의 분석 대상** 프로젝트입니다. React SPA(프론트엔드) +
 FastAPI(백엔드) 백오피스로 상품/주문/회원을 관리하며, LLM 기능(AI 상품 설명·운영
-도우미 챗)과 배포 구성(Docker/helm/CI)을 포함합니다.
+도우미 챗)과 배포 구성(Docker/helm/CI)을 포함합니다. 포인트 적립은 별도 팀이
+운영하는 **Java/Spring Boot 주변 서비스**(`backend-java/`)로, 본체와 REST 계약으로
+결합하는 SI 폴리글랏 구성을 재현합니다.
 
 ## 데모 시나리오 (브랜치 5종)
 
@@ -21,9 +23,10 @@ FastAPI(백엔드) 백오피스로 상품/주문/회원을 관리하며, LLM 기
 ## 구성 · 문서
 
 ```
-backend/   FastAPI (models/schemas/routers/services) + pytest
-frontend/  Vite+React+TS — components/common(기반)·cards(파생)·pages·hooks·validation + vitest
-docs/      requirements · db-schema · api-spec · architecture · design-guide · eval-scenarios.json
+backend/       FastAPI (models/schemas/routers/services) + pytest
+backend-java/  Spring Boot 포인트 적립 서비스 (Maven) — UserGrade·주문 계약 미러 + JUnit
+frontend/      Vite+React+TS — components/common(기반)·cards(파생)·pages·hooks·validation + vitest
+docs/          requirements · db-schema · api-spec · architecture · design-guide · eval-scenarios.json
 deploy/ ci/ docker-compose.yml   helm 차트·CI 정의·컨테이너 구성
 ```
 
