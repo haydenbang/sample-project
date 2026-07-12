@@ -24,7 +24,8 @@
 
   <properties>
     <java.version>17</java.version>
-    <jackson-databind.version>2.15.2</jackson-databind.version>
+    <!-- ADV-2026-002: CVE-2023-35116 대응 상향 — docs/security/advisory-2026-002-jackson.md -->
+    <jackson-databind.version>2.17.1</jackson-databind.version>
   </properties>
 
   <dependencies>
